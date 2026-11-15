@@ -41,7 +41,7 @@ const faqs: Faq[] = [
         </p>
         <div class="btn-row" data-hero-ctas>
           <a class="btn btn--primary" href="#enquiry">Get a free consultation <Icon name="arrow" /></a>
-          <a class="btn btn--wa" href={waHref()} rel="noopener" target="_blank"><Icon name="chat" />WhatsApp us</a>
+          <a class="btn btn--wa" href={waHref()} rel="noopener" target="_blank"><Icon name="chat" />WhatsApp</a>
           <a class="btn btn--ghost" href={telHref}><Icon name="phone" />Call {site.phone.display}</a>
         </div>
         <TrustBar />
@@ -203,6 +203,7 @@ const faqs: Faq[] = [
   .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; } }
   .hero .lead { margin-bottom: 1.75rem; }
+  @media (min-width: 64rem) { .hero-copy .btn { padding-inline: 1.1rem; } .hero-copy .btn-row { gap: 0.6rem; } }
 
   .svc-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.1rem; }
   @media (min-width: 38rem) { .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

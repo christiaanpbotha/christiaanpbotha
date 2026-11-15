@@ -69,7 +69,6 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   </p>
   <Testimonial index={testimonialIndex} />
 </div>
-{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 
 <script>
   document.querySelectorAll<HTMLFormElement>('form.enquiry-form').forEach((form) => {
@@ -83,6 +82,22 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
       status.textContent = text;
       status.className = `status is-${kind}`;
     };
+
+    // Turnstile (when enabled) is fetched the first time someone touches the form, not on page load.
+    if (form.querySelector('.cf-turnstile')) {
+      form.addEventListener(
+        'focusin',
+        () => {
+          if (document.querySelector('script[data-turnstile]')) return;
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+          s.async = true;
+          s.dataset.turnstile = '';
+          document.head.appendChild(s);
+        },
+        { once: true },
+      );
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -103,6 +118,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         if (!res.ok || !data.ok) throw new Error(data.error || 'send-failed');
         form.reset();
         if (started) started.value = String(Date.now());
+        (window as any).turnstile?.reset();
         say('Thank you. Your message is on its way and we will be in touch shortly.', 'ok');
         (window as any).gtag?.('event', 'generate_lead', { form_location: location.pathname });
       } catch {
