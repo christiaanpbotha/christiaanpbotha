@@ -1,0 +1,75 @@
+---
+/**
+ * Shared shell for service and area pages:
+ * hero (breadcrumbs, H1, CTAs, trust row) → long-form copy + FAQ beside a sticky enquiry form
+ * → internal links → closing call to action.
+ */
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FaqBlock from '../components/Faq.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema, faqSchema, type Crumb, type Faq } from '../lib/schema';
+import { cleanPath } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  eyebrow?: string;
+  crumbs: Crumb[];
+  faqs: Faq[];
+  faqHeading?: string;
+  updated: Date;
+  /** Extra JSON-LD nodes (the Service node). */
+  schema?: object[];
+  /** Service name to pre-select in the enquiry form. */
+  preselect?: string;
+  waText?: string;
+  excludeService?: string;
+  excludeArea?: string;
+  ctaHeading?: string;
+  testimonialIndex?: number;
+}
+const p = Astro.props;
+const path = cleanPath(Astro.url);
+const schema = [breadcrumbSchema(p.crumbs), faqSchema(p.faqs, path), ...(p.schema ?? [])];
+const updatedText = p.updated.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={p.title} description={p.description} schema={schema} hasBreadcrumb updated={p.updated}>
+  <PageHero crumbs={p.crumbs} h1={p.h1} intro={p.intro} eyebrow={p.eyebrow} waText={p.waText} />
+  <div class="container layout section">
+    <article>
+      <slot name="figure" />
+      <div class="prose">
+        <slot />
+      </div>
+      <slot name="after" />
+      <FaqBlock faqs={p.faqs} heading={p.faqHeading} />
+      <p class="updated"><Icon name="calendar" />Page last updated {updatedText}</p>
+    </article>
+    <aside class="side" aria-label="Enquiry form">
+      <ContactForm preselect={p.preselect} testimonialIndex={p.testimonialIndex} />
+      <slot name="aside" />
+    </aside>
+  </div>
+  <div class="container links">
+    <RelatedLinks excludeService={p.excludeService} excludeArea={p.excludeArea} />
+  </div>
+  <CtaBand heading={p.ctaHeading} waText={p.waText} />
+</Base>
+
+<style>
+  .layout { display: grid; gap: 2.5rem; }
+  article { min-width: 0; }
+  @media (min-width: 64rem) {
+    .layout { grid-template-columns: minmax(0, 1fr) 24.5rem; gap: 3.5rem; align-items: start; }
+    .side { position: sticky; top: 5.5rem; }
+  }
+  .updated { display: flex; align-items: center; gap: 0.45rem; margin: 2rem 0 0; font-size: 0.88rem; color: var(--muted); }
+  .updated :global(svg) { width: 1rem; height: 1rem; }
+  .links { padding-bottom: 0.5rem; }
+</style>

@@ -1,0 +1,18 @@
+---
+/**
+ * The trust signals that sit beside every call to action. Only confirmed facts are shown:
+ * professional bodies appear once they are filled in under `professionalBodies` in src/config/site.ts.
+ */
+import Icon from './Icon.astro';
+import { site, liveTestimonials } from '../config/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const hasReviews = liveTestimonials().length > 0;
+---
+<ul class="trust">
+  {site.sarsTaxPractitioner && <li><Icon name="shield" />Registered tax practitioner with SARS</li>}
+  <li><Icon name="check" />{site.experienceYears}+ years' experience</li>
+  {site.professionalBodies.map((b) => <li><Icon name="check" />{b.name} member</li>)}
+  {!compact && <li><Icon name="cloud" />{site.software.slice(0, -1).join(', ')} &amp; {site.software.at(-1)}</li>}
+  {hasReviews && <li><Icon name="star" /><a href="/#testimonials">Read what clients say</a></li>}
+</ul>

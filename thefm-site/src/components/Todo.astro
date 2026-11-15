@@ -1,0 +1,10 @@
+---
+/**
+ * A visible reminder for whoever is working on the site. It renders only under `npm run dev`;
+ * production builds output nothing, so no placeholder text can reach a visitor.
+ * Every use is also picked up by `npm run todos`.
+ */
+interface Props { note: string }
+const { note } = Astro.props;
+---
+{import.meta.env.DEV && <span class="todo"><strong>TODO</strong> {note}</span>}

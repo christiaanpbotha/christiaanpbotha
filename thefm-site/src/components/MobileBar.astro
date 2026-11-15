@@ -1,0 +1,47 @@
+---
+/**
+ * Floating pill action bar for phones: Call, WhatsApp, Free consultation.
+ * It stays hidden until the page's own CTA buttons (marked data-hero-ctas) have scrolled away,
+ * and it hides again while the enquiry form or the footer is on screen so it never covers them.
+ */
+import Icon from './Icon.astro';
+import { telHref, waHref } from '../config/site';
+---
+<div class="mobile-bar" data-mobile-bar>
+  <a href={telHref} class="mb-btn"><Icon name="phone" />Call</a>
+  <a href={waHref()} class="mb-btn" rel="noopener" target="_blank"><Icon name="chat" />WhatsApp</a>
+  <a href="/contact#enquiry" class="mb-btn mb-primary" data-mb-form>Free consultation</a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
+  if (bar && 'IntersectionObserver' in window) {
+    const form = document.getElementById('enquiry');
+    const formLink = bar.querySelector<HTMLAnchorElement>('[data-mb-form]');
+    if (form && formLink) formLink.href = '#enquiry';
+
+    const hero = document.querySelector('[data-hero-ctas]');
+    const state = { pastHero: !hero, formVisible: false, footerVisible: false };
+    const update = () => {
+      const show = state.pastHero && !state.formVisible && !state.footerVisible;
+      bar.classList.toggle('show', show);
+      // Keep hidden links out of the tab order and away from screen readers.
+      bar.toggleAttribute('inert', !show);
+    };
+    if (hero) new IntersectionObserver(([e]) => { state.pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);
+    if (form) new IntersectionObserver(([e]) => { state.formVisible = e.isIntersecting; update(); }, { threshold: 0.15 }).observe(form);
+    const footer = document.querySelector('.site-footer .nap');
+    if (footer) new IntersectionObserver(([e]) => { state.footerVisible = e.isIntersecting; update(); }).observe(footer);
+    if (!hero) addEventListener('scroll', () => { state.pastHero = scrollY > 480; update(); }, { passive: true });
+    update();
+  }
+</script>
+
+<style>
+  .mobile-bar { position: fixed; left: 0.75rem; right: 0.75rem; bottom: max(0.75rem, env(safe-area-inset-bottom)); z-index: 60; display: flex; gap: 0.35rem; padding: 0.35rem; border-radius: 999px; background: var(--navy-900); box-shadow: 0 12px 32px rgb(8 26 48 / 0.35); transform: translateY(160%); visibility: hidden; transition: transform 0.25s ease, visibility 0.25s; }
+  .mobile-bar.show { transform: none; visibility: visible; }
+  .mb-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.9rem; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+  .mb-btn :global(svg) { width: 1.05rem; height: 1.05rem; flex: none; }
+  .mb-primary { flex: 1.6; background: var(--th-accent); color: var(--th-accent-fg); }
+  @media (min-width: 48rem) { .mobile-bar { display: none; } }
+</style>

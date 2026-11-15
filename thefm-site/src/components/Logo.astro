@@ -1,0 +1,27 @@
+---
+/**
+ * Text wordmark with the "ledger tick" mark.
+ * TODO: replace with the practice's real logo once supplied (keep the <span class="word"> text for
+ * accessibility, or give the <img> the alt text "The Financial Manager").
+ */
+interface Props { inverse?: boolean }
+const { inverse = false } = Astro.props;
+---
+<span class:list={['logo', { inverse }]}>
+  <svg class="mark" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+    <rect width="40" height="40" rx="11" fill="#0c2340" />
+    <path d="M10 28h20" stroke="#5f7da3" stroke-width="2.2" stroke-linecap="round" />
+    <path d="m12 18.5 5 5 11-11" fill="none" stroke="#2bbf82" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="word"><span class="the">The</span> Financial Manager</span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .mark { width: 2.4rem; height: 2.4rem; flex: none; }
+  .word { font-weight: 800; font-size: 1.06rem; letter-spacing: -0.02em; color: var(--navy-900); line-height: 1.1; white-space: nowrap; }
+  .the { font-weight: 600; color: var(--green-700); }
+  .inverse .word { color: #fff; }
+  .inverse .the { color: #7fd9ad; }
+  .inverse .mark rect { fill: #13325a; }
+  @media (max-width: 22.5rem) { .word { font-size: 0.95rem; } }
+</style>

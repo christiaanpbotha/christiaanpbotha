@@ -1,0 +1,180 @@
+---
+import { Picture } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Credentials from '../components/Credentials.astro';
+import Icon from '../components/Icon.astro';
+import Todo from '../components/Todo.astro';
+import { site, addressLine, directionsLink, liveTestimonials, testimonials } from '../config/site';
+import { services } from '../data/nav';
+import { breadcrumbSchema, personSchema } from '../lib/schema';
+import { photo } from '../lib/photos';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }];
+const title = 'About Henk Botha | The Financial Manager, Alberton';
+const description = 'Meet Henk Botha and The Financial Manager: a registered tax practitioner with SARS in Randhart, Alberton, with more than 18 years of experience.';
+
+const portrait = photo('henk-botha');
+// The portrait is never shown wider than the file itself.
+const portraitWidth = portrait ? Math.min(560, portrait.src.width) : 0;
+const portraitUrl = portrait ? new URL((await getImage({ src: portrait.src, width: Math.min(800, portrait.src.width), format: 'jpg' })).src, site.url).href : undefined;
+const reviews = liveTestimonials();
+const softwareList = `${site.software.slice(0, -1).join(', ')} and ${site.software.at(-1)}`;
+---
+<Base title={title} description={description} schema={[breadcrumbSchema(crumbs)]} person={personSchema({ full: true, image: portraitUrl })} hasBreadcrumb pageType="AboutPage">
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="About us"
+    h1="About The Financial Manager and Henk Botha"
+    intro={`The Financial Manager is an accounting and tax practice in ${site.address.suburb}, ${site.address.city}, led by director ${site.director.name}. We are a registered tax practitioner with SARS and bring more than ${site.experienceYears} years of experience to the tax and accounts of individuals and small businesses.`}
+    formHref="/contact#enquiry"
+  />
+
+  <section class="section">
+    <div class="container bio">
+      <div class="portrait">
+        {portrait ? (
+          <Picture src={portrait.src} alt={portrait.alt} formats={['avif', 'webp']} width={portraitWidth} widths={[280, 420, portraitWidth]} sizes="(min-width: 60rem) 26rem, 90vw" loading="lazy" decoding="async" />
+        ) : (
+          <div class="monogram" aria-hidden="true"><span>HB</span></div>
+        )}
+        {!portrait && <Todo note="Add Henk's photo as src/assets/photos/henk-botha.jpg. It replaces the monogram and is added to the Person schema automatically." />}
+      </div>
+      <div class="prose">
+        <p class="eyebrow">Director</p>
+        <h2 id="henk-botha">{site.director.name}</h2>
+        <p>
+          Henk Botha is the director of The Financial Manager. He works with individuals and owner-managed businesses on the
+          things that decide whether tax season is routine or stressful: accurate books, returns filed on time, payroll that
+          is right every month, and financial statements a bank will accept.
+        </p>
+        <p>
+          The practice is a registered tax practitioner with SARS, which means it can file returns and deal with SARS on a
+          client's behalf, and it brings more than {site.experienceYears} years of experience to that work. Clients are served
+          from the office in Randhart and, through cloud accounting on {softwareList}, anywhere in South Africa.
+        </p>
+        {site.director.personalNote && <blockquote><p>{site.director.personalNote}</p></blockquote>}
+        {!site.director.personalNote && <Todo note="Henk's bio: add his career history, what he specialises in and a short personal note (src/config/site.ts → director.personalNote). Nothing about his background has been invented here." />}
+        {site.director.linkedin && <p><a href={site.director.linkedin} rel="noopener me" target="_blank">Henk Botha on LinkedIn</a></p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="cred-h">
+    <div class="container">
+      <p class="eyebrow">Credentials</p>
+      <h2 id="cred-h">Registrations and experience</h2>
+      <dl class="facts">
+        <div>
+          <dt><Icon name="shield" />SARS</dt>
+          <dd>
+            Registered tax practitioner{site.sarsPractitionerNumber ? ` (practitioner number ${site.sarsPractitionerNumber})` : ''}.
+            You can confirm any practitioner's registration with the tax practitioner status check on the SARS website.
+          </dd>
+        </div>
+        {site.professionalBodies.map((b) => (
+          <div>
+            <dt><Icon name="check" />{b.name}</dt>
+            <dd>Member of the {b.url ? <a href={b.url} rel="noopener" target="_blank">{b.fullName}</a> : b.fullName}, membership number {b.memberNo}.</dd>
+          </div>
+        ))}
+        {site.director.qualifications.length > 0 && (
+          <div>
+            <dt><Icon name="doc" />Qualifications</dt>
+            <dd>{site.director.qualifications.join(' · ')}</dd>
+          </div>
+        )}
+        <div>
+          <dt><Icon name="clock" />Experience</dt>
+          <dd>More than {site.experienceYears} years in accounting and tax for South African individuals and businesses.</dd>
+        </div>
+        <div>
+          <dt><Icon name="cloud" />Software</dt>
+          <dd>{softwareList}.{site.softwareAccreditations.length > 0 ? ` ${site.softwareAccreditations.join(', ')}.` : ''}</dd>
+        </div>
+        <div>
+          <dt><Icon name="pin" />Office</dt>
+          <dd>{addressLine()}. <a href={directionsLink} rel="noopener" target="_blank">Get directions</a></dd>
+        </div>
+      </dl>
+      <Credentials />
+      {!site.sarsPractitionerNumber && <Todo note="Add the SARS tax practitioner number (src/config/site.ts → sarsPractitionerNumber) so visitors can verify it." />}
+      {site.director.qualifications.length === 0 && <Todo note="Add Henk's qualifications (src/config/site.ts → director.qualifications)." />}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-h">
+    <div class="container two">
+      <div>
+        <p class="eyebrow">How we work</p>
+        <h2 id="work-h">Contact, meet and greet, quote</h2>
+        <p>Every client relationship starts the same way.</p>
+        <ol class="steps">
+          <li><strong>You contact us.</strong> By phone, WhatsApp, email or the form on this site.</li>
+          <li><strong>We meet.</strong> A free meet and greet, at the office or online, to understand your situation and see where your books and SARS profile stand.</li>
+          <li><strong>We quote.</strong> The quote is based on the size of your business and its transaction volume, and you see it before any work starts.</li>
+        </ol>
+        <p>After that, most of the work happens quietly in the background: books kept monthly, payroll run, returns filed, and a call from us when something needs your attention.</p>
+      </div>
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2>Services</h2>
+        <ul class="svc">
+          {services.map((s) => <li><a href={s.path}><Icon name={s.icon} />{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {reviews.length > 0 ? (
+    <section class="section section--white" aria-labelledby="t-h">
+      <div class="container">
+        <p class="eyebrow">Clients</p>
+        <h2 id="t-h">What our clients say</h2>
+        <div class="grid grid--2">
+          {reviews.map((t) => (
+            <figure class="card quote">
+              <blockquote><p>“{t.quote}”</p></blockquote>
+              <figcaption><strong>{t.name}</strong>{t.role && <span>, {t.role}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <div class="container"><Todo note={`Client testimonials (${testimonials.map((t) => t.name).join(', ')}) appear here once their text is added to src/config/site.ts.`} /></div>
+  )}
+
+  <CtaBand heading="Come and meet us" text="The first conversation is free and there is no obligation. Visit the office in Randhart or meet us online." />
+</Base>
+
+<style>
+  .bio { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 56rem) { .bio { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 4rem; } }
+  .portrait :global(img) { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; height: auto; }
+  .monogram { aspect-ratio: 4 / 5; max-width: 22rem; border-radius: var(--radius-lg); background: radial-gradient(circle at 80% 10%, rgb(28 154 105 / 0.45), transparent 55%), var(--navy-900); display: grid; place-items: center; box-shadow: var(--shadow-lg); }
+  .monogram span { font-size: clamp(4rem, 3rem + 6vw, 6.5rem); font-weight: 800; letter-spacing: -0.04em; color: #fff; }
+  .prose h2 { margin-top: 0; }
+  .facts { margin: 2rem 0 0; display: grid; gap: 1rem; }
+  @media (min-width: 48rem) { .facts { grid-template-columns: 1fr 1fr; } }
+  .facts > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.15rem 1.25rem; }
+  .facts dt { display: flex; align-items: center; gap: 0.5rem; font-weight: 750; color: var(--navy-900); margin-bottom: 0.35rem; }
+  .facts dt :global(svg) { width: 1.2rem; height: 1.2rem; color: var(--green-600); }
+  .facts dd { margin: 0; color: var(--muted); }
+  .two { display: grid; gap: 3rem; }
+  @media (min-width: 56rem) { .two { grid-template-columns: 1.2fr 1fr; gap: 4rem; } }
+  .two h2 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.75rem); }
+  .steps { padding-left: 1.3rem; }
+  .steps li { margin-bottom: 0.7rem; padding-left: 0.25rem; }
+  .steps li::marker { color: var(--green-700); font-weight: 800; }
+  .svc { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .svc li { margin: 0; }
+  .svc a { display: flex; align-items: center; gap: 0.65rem; min-height: 3rem; padding: 0.6rem 1rem; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--navy-900); font-weight: 650; }
+  .svc a:hover { border-color: var(--green-500); color: var(--green-800); }
+  .svc :global(svg) { width: 1.2rem; height: 1.2rem; color: var(--green-600); flex: none; }
+  .quote blockquote { margin: 0 0 1rem; font-size: 1.05rem; }
+  .quote blockquote p { margin: 0; }
+  .quote figcaption { color: var(--muted); }
+</style>

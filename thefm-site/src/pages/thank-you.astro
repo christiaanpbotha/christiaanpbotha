@@ -1,0 +1,20 @@
+---
+// Shown after the enquiry form is submitted without JavaScript (the function redirects here).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, telHref, waHref } from '../config/site';
+---
+<Base title="Thank You | The Financial Manager" description="Thank you for contacting The Financial Manager. Your message has been sent and we will be in touch shortly to arrange your free consultation." noindex>
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow"><Icon name="check" />Message sent</p>
+      <h1>Thank you. Your message is on its way.</h1>
+      <p class="lead">We will be in touch shortly to arrange your free consultation. If it is urgent, call or WhatsApp us now.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={telHref}><Icon name="phone" />Call {site.phone.display}</a>
+        <a class="btn btn--wa" href={waHref()} rel="noopener" target="_blank"><Icon name="chat" />WhatsApp us</a>
+        <a class="btn btn--ghost" href="/blog">Read our tax guides</a>
+      </div>
+    </div>
+  </section>
+</Base>

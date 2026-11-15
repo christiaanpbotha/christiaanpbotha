@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import ServicePage from '../../components/ServicePage.astro';
+import { services } from '../../data/nav';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('services');
+  return services
+    .filter((s) => s.path.startsWith('/services/'))
+    .map((meta) => {
+      const entry = entries.find((e) => e.id === meta.slug);
+      if (!entry) throw new Error(`Missing content file: src/content/services/${meta.slug}.md`);
+      return { params: { slug: meta.slug }, props: { entry, meta } };
+    });
+}
+const { entry, meta } = Astro.props;
+---
+<ServicePage entry={entry} meta={meta} />

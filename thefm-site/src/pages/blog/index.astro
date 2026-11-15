@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { breadcrumbSchema, abs, ORG_ID } from '../../lib/schema';
+
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.updated - +a.data.updated || a.id.localeCompare(b.id));
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Resources', href: '/blog' }];
+const title = 'Tax & Accounting Guides | The Financial Manager';
+const description = 'Plain-English South African tax and accounting guides: tax season deadlines, provisional tax, the ETI, travel logbooks and running a small business.';
+const fmtDate = (d: Date) => d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+const blogSchema = {
+  '@type': 'Blog',
+  '@id': `${abs('/blog')}#blog`,
+  name: 'Tax and accounting guides',
+  url: abs('/blog'),
+  publisher: { '@id': ORG_ID },
+  inLanguage: 'en-ZA',
+  blogPost: posts.map((p) => ({ '@type': 'Article', headline: p.data.h1, url: abs(`/blog/${p.id}`), dateModified: p.data.updated.toISOString() })),
+};
+---
+<Base title={title} description={description} schema={[breadcrumbSchema(crumbs), blogSchema]} hasBreadcrumb pageType="CollectionPage">
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Resources"
+    h1="South African tax and accounting guides"
+    intro="Straight answers to the questions we are asked most often, written for taxpayers and business owners rather than accountants. Every guide shows the date it was last updated."
+    ctas={false}
+  />
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">All guides</h2>
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <a class="card post" href={`/blog/${p.id}`}>
+              <span class="meta"><span class="pill">{p.data.category}</span><span class="read">{p.data.readingMinutes} min read</span></span>
+              <h3>{p.data.h1}</h3>
+              <p>{p.data.description}</p>
+              <span class="updated"><Icon name="calendar" />Last updated {fmtDate(p.data.updated)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <CtaBand heading="Rather ask a person?" text="If a guide does not answer your question, we will. The first consultation is free." />
+</Base>
+
+<style>
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 42rem) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 68rem) { .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .posts li { margin: 0; display: flex; }
+  .post { display: flex; flex-direction: column; width: 100%; }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .read { font-size: 0.85rem; color: var(--muted); }
+  .post h3 { margin: 1rem 0 0.5rem; font-size: 1.25rem; }
+  .post p { color: var(--muted); flex: 1; }
+  .updated { display: flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; color: var(--muted); }
+  .updated :global(svg) { width: 1rem; height: 1rem; }
+</style>

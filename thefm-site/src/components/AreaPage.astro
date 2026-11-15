@@ -1,0 +1,118 @@
+---
+/** Renders one entry of the `areas` collection (the /accountant-<town> pages). */
+import { render, type CollectionEntry } from 'astro:content';
+import Landing from '../layouts/Landing.astro';
+import AreaMap from './AreaMap.astro';
+import Icon from './Icon.astro';
+import Todo from './Todo.astro';
+import { serviceSchema } from '../lib/schema';
+import { areaBySlug, serviceBySlug, type AreaMeta } from '../data/nav';
+import { site, addressLine, directionsLink } from '../config/site';
+
+interface Props { entry: CollectionEntry<'areas'>; meta: AreaMeta }
+const { entry, meta } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+// Breadcrumbs follow the real geography: Home › East Rand › Alberton › Randhart.
+const chain: AreaMeta[] = [meta];
+while (chain[0].parent) {
+  const parent = areaBySlug(chain[0].parent);
+  if (!parent) break;
+  chain.unshift(parent);
+}
+const crumbs = [{ name: 'Home', href: '/' }, ...chain.map((a) => ({ name: a.name, href: `/${a.slug}` }))];
+
+const featured = d.services.map((slug) => {
+  const s = serviceBySlug(slug);
+  if (!s) throw new Error(`areas/${entry.id}.md lists unknown service "${slug}"`);
+  return s;
+});
+const nearby = d.nearby.map((slug) => {
+  const a = areaBySlug(slug);
+  if (!a) throw new Error(`areas/${entry.id}.md lists unknown area "${slug}"`);
+  return a;
+});
+const place = meta.name === 'East Rand' ? 'the East Rand' : meta.name;
+const schema = [
+  serviceSchema({
+    name: `Accounting and tax services in ${place}`,
+    serviceType: 'Accounting and tax services',
+    description: d.description,
+    path: `/${meta.slug}`,
+    areas: [meta.name === 'East Rand' ? 'East Rand, Gauteng' : `${meta.name}, Gauteng`],
+  }),
+];
+---
+<Landing
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  intro={d.intro}
+  eyebrow={d.eyebrow}
+  crumbs={crumbs}
+  faqs={d.faqs}
+  faqHeading={`Accountant in ${place}: frequently asked questions`}
+  updated={d.updated}
+  schema={schema}
+  waText={`Hi Henk, I am in ${place} and would like a free consultation.`}
+  excludeArea={meta.slug}
+  ctaHeading={`Looking for an accountant in ${place}?`}
+>
+  <AreaMap slot="figure" highlight={meta.slug} />
+  <Content />
+  <Fragment slot="after">
+    {d.verify.length > 0 && (
+      <Todo note={`Local details on this page to confirm: ${d.verify.map((v) => `${v.claim} (${v.source})`).join(' · ')}`} />
+    )}
+    <section class="block" aria-labelledby="area-services-h">
+      <h2 id="area-services-h">Services for {place} clients</h2>
+      <ul class="svc-list">
+        {featured.map((s) => (
+          <li>
+            <a href={s.path}>
+              <span class="icon-badge"><Icon name={s.icon} /></span>
+              <span><strong>{s.name}</strong><small>{s.short}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="all"><a href="/services">See all accounting and tax services</a></p>
+    </section>
+    <section class="block" aria-labelledby="nearby-h">
+      <h2 id="nearby-h">Nearby areas we also serve</h2>
+      <ul class="chips">
+        {nearby.map((a) => <li><a href={`/${a.slug}`}><Icon name="pin" />Accountant in {a.name === 'East Rand' ? 'the East Rand' : a.name}</a></li>)}
+      </ul>
+    </section>
+  </Fragment>
+  <div slot="aside" class="office card">
+    <h2>Visit the office</h2>
+    <address>
+      <strong>{site.name}</strong><br />
+      {addressLine()}
+    </address>
+    <p><a href={directionsLink} rel="noopener" target="_blank">Get directions</a> · <a href="/contact">Contact details</a></p>
+  </div>
+</Landing>
+
+<style>
+  .block { margin-top: 3rem; max-width: 46rem; }
+  .block h2 { font-size: 1.4rem; }
+  .svc-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .svc-list li { margin: 0; }
+  .svc-list a { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1rem 1.15rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .svc-list a:hover { border-color: var(--green-500); }
+  .svc-list strong { display: block; }
+  .svc-list small { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.45; margin-top: 0.15rem; }
+  .all { margin: 1rem 0 0; font-weight: 600; }
+  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips li { margin: 0; }
+  .chips a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.45rem 1rem; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--navy-900); font-weight: 650; font-size: 0.93rem; text-decoration: none; }
+  .chips a:hover { border-color: var(--green-500); color: var(--green-800); }
+  .chips :global(svg) { width: 1rem; height: 1rem; color: var(--green-600); }
+  .office { margin-top: 1.25rem; box-shadow: none; }
+  .office h2 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .office address { margin-bottom: 0.6rem; font-size: 0.95rem; }
+  .office p { margin: 0; font-size: 0.93rem; font-weight: 600; }
+</style>

@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import Icon from '../../components/Icon.astro';
+import { services } from '../../data/nav';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services' }];
+const title = 'Accounting Services Alberton | The Financial Manager';
+const description = 'Accounting services in Alberton: tax returns, tax consulting, financial statements, bookkeeping, payroll, company registration and financial management.';
+---
+<Base title={title} description={description} schema={[breadcrumbSchema(crumbs)]} hasBreadcrumb pageType="CollectionPage">
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Services"
+    h1="Accounting and tax services in Alberton"
+    intro="One practice for the whole financial side of your business or household: tax, books, payroll, year-end and the monthly numbers in between. Choose a single service, or hand over the lot."
+    formHref="/contact#enquiry"
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">All services</h2>
+      <ul class="list">
+        {services.map((s) => (
+          <li>
+            <a class="card item" href={s.path}>
+              <span class="icon-badge"><Icon name={s.icon} /></span>
+              <span class="body">
+                <h3>{s.name}</h3>
+                <p>{s.short}</p>
+                <span class="more">{s.name} in detail <Icon name="arrow" /></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="how-h">
+    <div class="container cols">
+      <div>
+        <p class="eyebrow">How we quote</p>
+        <h2 id="how-h">A price that fits the size of the job</h2>
+        <p>No two sets of books are the same, so we do not publish a price list. The process is simple.</p>
+        <ol class="steps">
+          <li><strong>Contact.</strong> Tell us which services you are interested in.</li>
+          <li><strong>Meet and greet.</strong> A free conversation, in Randhart or online, about how your business works.</li>
+          <li><strong>Quote.</strong> Based on the size of your business and its transaction volume. For personal tax, on what the return involves.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="eyebrow">Who we work with</p>
+        <h2>Individuals and owner-managed businesses</h2>
+        <ul class="who">
+          <li><Icon name="check" /><span>Salaried employees, commission earners and landlords who need tax returns filed</span></li>
+          <li><Icon name="check" /><span>Sole proprietors and freelancers who want tidy books and no surprises from SARS</span></li>
+          <li><Icon name="check" /><span>Private companies and close corporations that need the full accounting function</span></li>
+          <li><Icon name="check" /><span>Employers who want payroll and PAYE handled every month</span></li>
+          <li><Icon name="check" /><span>New ventures that need a company registered and set up correctly</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="container links">
+    <RelatedLinks serviceHeading="Go straight to a service" />
+  </div>
+  <CtaBand heading="Not sure which service you need?" text="Most people are not, and that is fine. Tell us what is going on and we will tell you what you need and what you do not. The first conversation is free." />
+</Base>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  @media (min-width: 48rem) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .list li { margin: 0; display: flex; }
+  .item { display: flex; gap: 1.1rem; align-items: flex-start; width: 100%; }
+  .body { display: block; }
+  .item h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+  .item p { color: var(--muted); margin: 0 0 0.75rem; }
+  .cols { display: grid; gap: 3rem; }
+  @media (min-width: 56rem) { .cols { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .cols h2 { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.75rem); }
+  .steps { padding-left: 1.3rem; margin: 0; }
+  .steps li { margin-bottom: 0.7rem; padding-left: 0.25rem; }
+  .steps li::marker { color: var(--green-700); font-weight: 800; }
+  .who { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+  .who li { display: flex; gap: 0.7rem; margin: 0; }
+  .who :global(svg) { width: 1.3rem; height: 1.3rem; color: var(--green-600); flex: none; margin-top: 0.2rem; }
+  .links { padding-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+</style>

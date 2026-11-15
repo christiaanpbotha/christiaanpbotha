@@ -1,0 +1,124 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import FaqBlock from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import Todo from '../../components/Todo.astro';
+import { site } from '../../config/site';
+import { serviceBySlug } from '../../data/nav';
+import { articleSchema, breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, others: posts.filter((p) => p.id !== post.id) } }));
+}
+const { post, others } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const path = `/blog/${post.id}`;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Resources', href: '/blog' }, { name: d.h1, href: path }];
+const fmtDate = (date: Date) => date.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+const related = d.services.map((slug) => {
+  const s = serviceBySlug(slug);
+  if (!s) throw new Error(`blog/${post.id}.md lists unknown service "${slug}"`);
+  return s;
+});
+const more = others
+  .sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category) || a.id.localeCompare(b.id))
+  .slice(0, 3);
+const schema = [
+  breadcrumbSchema(crumbs),
+  articleSchema({ title: d.h1, description: d.description, path, published: d.published, updated: d.updated, byHenk: d.reviewed }),
+  ...(d.faqs.length ? [faqSchema(d.faqs, path)] : []),
+];
+---
+<Base title={d.title} description={d.description} ogType="article" schema={schema} hasBreadcrumb published={d.published} updated={d.updated}>
+  <header class="post-hero">
+    <div class="container">
+      <Breadcrumbs crumbs={crumbs} />
+      <p class="pill">{d.category}</p>
+      <h1>{d.h1}</h1>
+      <p class="byline">
+        {d.reviewed
+          ? <span>By <a href="/about">{site.director.name}</a>, {site.name}</span>
+          : <span>By <a href="/about">{site.name}</a></span>}
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="updated"><Icon name="calendar" />Last updated <time datetime={d.updated.toISOString().slice(0, 10)}>{fmtDate(d.updated)}</time></span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span>{d.readingMinutes} min read</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="container layout section">
+    <article>
+      {!d.reviewed && <Todo note={`Not yet reviewed. Henk to read this article, check the figures below, then set "reviewed: true" in src/content/blog/${post.id}.md (the byline then changes to "By Henk Botha").`} />}
+      {d.verify.length > 0 && import.meta.env.DEV && (
+        <div class="todo">
+          <strong>VERIFY against SARS before launch:</strong>
+          <ul>{d.verify.map((v) => <li>{v.claim} <em>({v.source})</em></li>)}</ul>
+        </div>
+      )}
+      <div class="prose">
+        <Content />
+      </div>
+      {d.faqs.length > 0 && <FaqBlock faqs={d.faqs} heading="Quick answers" />}
+
+      <section class="block" aria-labelledby="help-h">
+        <h2 id="help-h">Need help with this?</h2>
+        <ul class="svc">
+          {related.map((s) => (
+            <li>
+              <a href={s.path}>
+                <span class="icon-badge"><Icon name={s.icon} /></span>
+                <span><strong>{s.name}</strong><small>{s.short}</small></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="more-h">
+        <h2 id="more-h">More guides</h2>
+        <ul class="more-list">
+          {more.map((p) => <li><a href={`/blog/${p.id}`}><Icon name="doc" />{p.data.h1}</a></li>)}
+        </ul>
+      </section>
+    </article>
+    <aside class="side" aria-label="Enquiry form">
+      <ContactForm heading="Talk to a tax practitioner" preselect={related[0].name} />
+    </aside>
+  </div>
+  <CtaBand />
+</Base>
+
+<style>
+  .post-hero { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(1.75rem, 1.25rem + 2vw, 2.75rem); background: radial-gradient(50rem 24rem at 100% 0%, var(--green-100), transparent 65%), linear-gradient(180deg, var(--white), var(--paper)); border-bottom: 1px solid var(--line); }
+  .post-hero h1 { max-width: 48rem; margin: 0.9rem 0 1rem; font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.9rem); }
+  .post-hero .pill { margin: 0; }
+  .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .byline a { font-weight: 650; }
+  .updated { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .updated :global(svg) { width: 1rem; height: 1rem; }
+  .dot { color: #8996a3; }
+  .layout { display: grid; gap: 2.5rem; }
+  article { min-width: 0; }
+  @media (min-width: 64rem) {
+    .layout { grid-template-columns: minmax(0, 1fr) 24.5rem; gap: 3.5rem; align-items: start; }
+    .side { position: sticky; top: 5.5rem; }
+  }
+  .block { margin-top: 3rem; max-width: 46rem; }
+  .block h2 { font-size: 1.4rem; }
+  .svc, .more-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .svc li, .more-list li { margin: 0; }
+  .svc a { display: flex; gap: 0.9rem; align-items: flex-start; padding: 1rem 1.15rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .svc a:hover, .more-list a:hover { border-color: var(--green-500); }
+  .svc strong { display: block; }
+  .svc small { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.45; margin-top: 0.15rem; }
+  .more-list a { display: flex; align-items: center; gap: 0.65rem; min-height: 3rem; padding: 0.7rem 1rem; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--navy-900); font-weight: 650; }
+  .more-list :global(svg) { width: 1.2rem; height: 1.2rem; color: var(--green-600); flex: none; }
+  .todo ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+</style>

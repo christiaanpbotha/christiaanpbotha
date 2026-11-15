@@ -1,0 +1,17 @@
+---
+// One page per area in src/data/nav.ts → /accountant-alberton, /accountant-randhart, ...
+import { getCollection } from 'astro:content';
+import AreaPage from '../components/AreaPage.astro';
+import { areas } from '../data/nav';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('areas');
+  return areas.map((meta) => {
+    const entry = entries.find((e) => e.id === meta.slug);
+    if (!entry) throw new Error(`Missing content file: src/content/areas/${meta.slug}.md`);
+    return { params: { area: meta.slug }, props: { entry, meta } };
+  });
+}
+const { entry, meta } = Astro.props;
+---
+<AreaPage entry={entry} meta={meta} />

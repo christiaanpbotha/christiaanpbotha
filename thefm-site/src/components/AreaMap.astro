@@ -1,0 +1,121 @@
+---
+/**
+ * Hand-drawn schematic of Alberton and the East Rand: the freeways everyone navigates by, the towns
+ * we serve and the office in Randhart. Positions follow the real geography (plotted from latitude and
+ * longitude), but it is a diagram, not a navigation map. Labels are real HTML links so they stay
+ * readable at any width and add internal links to the area pages.
+ */
+import { areas } from '../data/nav';
+
+interface Props {
+  /** Slug of the area page to highlight (e.g. 'accountant-germiston'). */
+  highlight?: string;
+  caption?: string;
+}
+const { highlight, caption = 'Our office in Randhart and the towns we serve. Schematic, not to scale.' } = Astro.props;
+
+// Canvas 640 × 470. x = (lon − 28.02) / 0.32 × 640, y = (−26.12 − lat) / 0.22 × 480.
+const W = 640, H = 470;
+type Side = 'r' | 'l' | 't' | 'b';
+const towns: { slug: string; label: string; x: number; y: number; side: Side }[] = [
+  { slug: 'accountant-germiston', label: 'Germiston', x: 294, y: 212, side: 't' },
+  { slug: 'accountant-boksburg', label: 'Boksburg', x: 485, y: 204, side: 'b' },
+  { slug: 'accountant-alberton', label: 'Alberton', x: 204, y: 318, side: 'r' },
+  { slug: 'accountant-meyersdal', label: 'Meyersdal', x: 118, y: 358, side: 'l' },
+  { slug: 'accountant-randhart', label: 'Randhart', x: 182, y: 372, side: 'r' },
+  { slug: 'accountant-brackenhurst', label: 'Brackenhurst', x: 160, y: 428, side: 'r' },
+];
+const landmarks: { label: string; x: number; y: number; side: Side }[] = [
+  { label: 'Johannesburg', x: 52, y: 186, side: 'r' },
+  { label: 'OR Tambo Airport', x: 452, y: 48, side: 'r' },
+  { label: 'Benoni', x: 598, y: 150, side: 'l' },
+];
+const eastRand = highlight === 'accountant-east-rand';
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
+const known = new Set(areas.map((a) => a.slug));
+---
+<figure class="area-map">
+  <div class="canvas">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Schematic map of Alberton and the East Rand showing the N3, N12, N17, R59 and R21 freeways, the towns we serve and our office in Randhart." preserveAspectRatio="xMidYMid meet">
+      <rect width={W} height={H} rx="22" fill="#eef3ee" />
+      {/* East Rand (Ekurhuleni) wash */}
+      <path d="M120 250 C160 150 250 60 420 20 L640 20 L640 470 L330 470 C250 440 170 420 110 400 C90 360 96 300 120 250Z" fill={eastRand ? '#d9eee2' : '#e4ede6'} />
+      {/* Freeways: white casing, navy line */}
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#ffffff" stroke-width="9">
+          <path d="M0 302 L140 301 L232 294 L240 176 C300 160 420 168 640 158" />
+          <path d="M240 0 L240 176 M232 294 L304 470" />
+          <path d="M0 232 C120 236 200 252 300 250 C420 248 520 236 640 252" />
+          <path d="M140 301 C150 350 146 410 152 470" />
+          <path d="M432 166 L428 0" />
+        </g>
+        <g stroke="#9fb2c9" stroke-width="3.5">
+          <path d="M0 302 L140 301 L232 294 L240 176 C300 160 420 168 640 158" />
+          <path d="M240 0 L240 176 M232 294 L304 470" />
+          <path d="M0 232 C120 236 200 252 300 250 C420 248 520 236 640 252" />
+          <path d="M140 301 C150 350 146 410 152 470" />
+          <path d="M432 166 L428 0" />
+        </g>
+      </g>
+      {/* Route shields */}
+      <g font-family="inherit" font-size="11" font-weight="700" text-anchor="middle" fill="#13325a">
+        {[
+          { t: 'N12', x: 60, y: 302 }, { t: 'N12', x: 560, y: 160 }, { t: 'N3', x: 240, y: 70 }, { t: 'N3', x: 278, y: 404 },
+          { t: 'N17', x: 400, y: 248 }, { t: 'R59', x: 149, y: 452 }, { t: 'R21', x: 430, y: 96 },
+        ].map((s) => (
+          <g>
+            <rect x={s.x - 16} y={s.y - 9} width="32" height="18" rx="9" fill="#ffffff" stroke="#c9d6e6" />
+            <text x={s.x} y={s.y + 4}>{s.t}</text>
+          </g>
+        ))}
+      </g>
+      {/* Landmarks */}
+      {landmarks.map((l) => <circle cx={l.x} cy={l.y} r="4" fill="#9fb2c9" />)}
+      {/* Towns */}
+      {towns.map((t) => (
+        <g>
+          {t.slug === highlight && <circle cx={t.x} cy={t.y} r="17" fill="#1c9a69" opacity="0.2" />}
+          <circle cx={t.x} cy={t.y} r={t.slug === highlight ? 8 : 6} fill={t.slug === 'accountant-randhart' ? '#0c2340' : '#137f55'} stroke="#ffffff" stroke-width="2.5" />
+        </g>
+      ))}
+      {/* Office pin on Randhart */}
+      <path d="M182 372 l-9 -15 a10.5 10.5 0 1 1 18 0 z" fill="#0c2340" stroke="#ffffff" stroke-width="2" />
+      <path d="m177.2 352.2 3.3 3.3 6.3 -6.3" fill="none" stroke="#2bbf82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    {landmarks.map((l) => (
+      <span class={`label landmark side-${l.side}`} style={`left:${pct(l.x, W)};top:${pct(l.y, H)}`}>{l.label}</span>
+    ))}
+    {towns.map((t) => {
+      const cls = `label town side-${t.side}${t.slug === highlight ? ' is-current' : ''}${t.slug === 'accountant-randhart' ? ' is-office' : ''}`;
+      const style = `left:${pct(t.x, W)};top:${pct(t.y, H)}`;
+      const text = t.slug === 'accountant-randhart' ? <>{t.label}<small> · our office</small></> : t.label;
+      return known.has(t.slug) && t.slug !== highlight
+        ? <a class={cls} style={style} href={`/${t.slug}`}>{text}</a>
+        : <span class={cls} style={style}>{text}</span>;
+    })}
+    {eastRand && <span class="label region" style={`left:${pct(470, W)};top:${pct(330, H)}`}>East Rand · Ekurhuleni</span>}
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .area-map { margin: 0 0 2.25rem; }
+  .canvas { position: relative; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #eef3ee; }
+  svg { width: 100%; height: auto; }
+  .label { position: absolute; font-size: clamp(0.72rem, 0.6rem + 0.55vw, 0.9rem); line-height: 1.1; font-weight: 700; color: var(--navy-900); white-space: nowrap; text-decoration: none; padding: 0.2rem 0.45rem; border-radius: 999px; }
+  .side-r { transform: translate(0.55rem, -50%); }
+  .side-l { transform: translate(calc(-100% - 0.55rem), -50%); }
+  .side-t { transform: translate(-50%, calc(-100% - 0.5rem)); }
+  .side-b { transform: translate(-50%, 0.5rem); }
+  a.label { background: rgb(255 255 255 / 0.85); box-shadow: 0 1px 2px rgb(12 35 64 / 0.12); }
+  a.label:hover { background: var(--white); color: var(--green-800); }
+  /* Larger tap target without moving the visible pill */
+  a.label::after { content: ''; position: absolute; inset: -0.5rem -0.25rem; }
+  .is-current { background: var(--green-600); color: #fff; box-shadow: 0 2px 8px rgb(19 127 85 / 0.35); }
+  .is-office small { font-weight: 600; font-size: 0.92em; }
+  span.is-office:not(.is-current) { background: var(--navy-900); color: #fff; }
+  .landmark { color: #53657a; font-weight: 600; font-size: clamp(0.68rem, 0.56rem + 0.5vw, 0.82rem); padding: 0; }
+  .region { transform: translate(-50%, -50%); color: var(--green-800); letter-spacing: 0.08em; text-transform: uppercase; font-size: clamp(0.62rem, 0.5rem + 0.5vw, 0.8rem); }
+  figcaption { margin-top: 0.6rem; font-size: 0.86rem; color: var(--muted); }
+</style>

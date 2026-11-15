@@ -1,0 +1,43 @@
+---
+/** Closing call to action used at the bottom of every page: buttons, trust signals and (once supplied) a client quote. */
+import Icon from './Icon.astro';
+import TrustBar from './TrustBar.astro';
+import Testimonial from './Testimonial.astro';
+import { site, telHref, waHref } from '../config/site';
+interface Props { heading?: string; text?: string; waText?: string; testimonialIndex?: number }
+const {
+  heading = 'Get your books and tax off your mind',
+  text = 'Start with a free consultation. We meet, get to know your situation, then quote on the size of your business and its transaction volume. No obligation.',
+  waText,
+  testimonialIndex = 1,
+} = Astro.props;
+---
+<section class="cta-band" aria-labelledby="cta-h">
+  <div class="inner">
+    <div>
+      <h2 id="cta-h">{heading}</h2>
+      <p class="text">{text}</p>
+      <TrustBar compact />
+      <Testimonial index={testimonialIndex} inverse />
+    </div>
+    <div class="actions">
+      <a class="btn btn--primary" href="/contact#enquiry">Get a free consultation <Icon name="arrow" /></a>
+      <a class="btn btn--ghost" href={waHref(waText)} rel="noopener" target="_blank"><Icon name="chat" />WhatsApp us</a>
+      <a class="btn btn--ghost" href={telHref}><Icon name="phone" />Call {site.phone.display}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-band { background: var(--navy-900); color: #dbe5f0; border-radius: var(--radius-lg); margin: clamp(2.5rem, 2rem + 3vw, 4.5rem) auto; max-width: calc(var(--max) - 2.5rem); width: calc(100% - 2.5rem); padding: clamp(1.75rem, 1.25rem + 2.5vw, 3.25rem); position: relative; overflow: hidden; }
+  .cta-band::after { content: ''; position: absolute; right: -6rem; top: -6rem; width: 20rem; height: 20rem; border-radius: 50%; background: radial-gradient(circle, rgb(28 154 105 / 0.38), transparent 70%); pointer-events: none; }
+  .inner { display: grid; gap: 1.75rem; align-items: center; position: relative; z-index: 1; }
+  .actions { display: grid; gap: 0.75rem; }
+  @media (min-width: 60rem) { .inner { grid-template-columns: 1.5fr minmax(16rem, 0.8fr); gap: 3rem; } }
+  h2 { color: #fff; margin-bottom: 0.5rem; }
+  .text { color: #c9d6e4; margin-bottom: 0; max-width: 36rem; }
+  .cta-band :global(.trust) { color: #c9d6e4; }
+  .cta-band :global(.trust svg) { color: #7fd9ad; }
+  .cta-band :global(.trust a) { color: #fff; }
+  .cta-band :global(.btn--ghost) { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.4); }
+  .cta-band :global(.btn--ghost:hover) { background: rgb(255 255 255 / 0.08); border-color: #fff; color: #fff; }
+</style>

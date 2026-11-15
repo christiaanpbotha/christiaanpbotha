@@ -1,0 +1,40 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import TrustBar from './TrustBar.astro';
+import Icon from './Icon.astro';
+import { site, telHref, waHref } from '../config/site';
+import type { Crumb } from '../lib/schema';
+interface Props {
+  crumbs: Crumb[];
+  h1: string;
+  intro: string;
+  eyebrow?: string;
+  waText?: string;
+  /** Where "Get a free consultation" goes. Defaults to the form on the same page. */
+  formHref?: string;
+  ctas?: boolean;
+}
+const { crumbs, h1, intro, eyebrow, waText, formHref = '#enquiry', ctas = true } = Astro.props;
+---
+<section class="page-hero">
+  <div class="container">
+    <Breadcrumbs crumbs={crumbs} />
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{h1}</h1>
+    <p class="lead">{intro}</p>
+    {ctas && (
+      <div class="btn-row" data-hero-ctas>
+        <a class="btn btn--primary" href={formHref}>Get a free consultation <Icon name="arrow" /></a>
+        <a class="btn btn--wa" href={waHref(waText)} rel="noopener" target="_blank"><Icon name="chat" />WhatsApp</a>
+        <a class="btn btn--ghost" href={telHref}><Icon name="phone" />Call {site.phone.display}</a>
+      </div>
+    )}
+    {ctas && <TrustBar />}
+    <slot />
+  </div>
+</section>
+<style>
+  .page-hero { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(2rem, 1.5rem + 2vw, 3rem); background: radial-gradient(50rem 24rem at 100% 0%, var(--green-100), transparent 65%), linear-gradient(180deg, var(--white), var(--paper)); border-bottom: 1px solid var(--line); }
+  h1 { max-width: 50rem; }
+  .lead { margin-bottom: 1.5rem; max-width: 44rem; }
+</style>

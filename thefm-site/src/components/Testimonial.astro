@@ -1,0 +1,27 @@
+---
+/**
+ * One client quote, shown beside calls to action. Renders nothing until a testimonial's full text
+ * has been supplied in src/config/site.ts, so no placeholder review can ever appear.
+ */
+import { liveTestimonials } from '../config/site';
+interface Props { index?: number; inverse?: boolean }
+const { index = 0, inverse = false } = Astro.props;
+const all = liveTestimonials();
+const t = all.length ? all[index % all.length] : null;
+---
+{t && (
+  <figure class:list={['quote', { inverse }]}>
+    <blockquote><p>“{t.quote}”</p></blockquote>
+    <figcaption><strong>{t.name}</strong>{t.role && <span>, {t.role}</span>}</figcaption>
+  </figure>
+)}
+<style>
+  .quote { margin: 1.25rem 0 0; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--green-50); border: 1px solid var(--green-100); }
+  .quote blockquote { margin: 0 0 0.6rem; }
+  .quote p { margin: 0; font-size: 0.98rem; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 6; line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .quote figcaption { font-size: 0.9rem; color: var(--muted); }
+  .inverse { background: rgb(255 255 255 / 0.07); border-color: rgb(255 255 255 / 0.16); }
+  .inverse p { color: #e8eef5; }
+  .inverse figcaption { color: #c4d3e3; }
+  .inverse strong { color: #fff; }
+</style>

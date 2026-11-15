@@ -1,0 +1,151 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ContactForm from '../components/ContactForm.astro';
+import TrustBar from '../components/TrustBar.astro';
+import Icon from '../components/Icon.astro';
+import Todo from '../components/Todo.astro';
+import { site, telHref, mailHref, waHref, addressLine, directionsLink, mapsEmbed, hoursText } from '../config/site';
+import { breadcrumbSchema } from '../lib/schema';
+import { photo } from '../lib/photos';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact' }];
+const title = 'Contact Us | The Financial Manager, Randhart, Alberton';
+const description = 'Contact The Financial Manager at 44 Nelson Mandela Avenue, Randhart, Alberton. Call or WhatsApp +27 71 133 9659, or request a free consultation.';
+const hours = hoursText();
+const office = photo('office');
+---
+<Base title={title} description={description} schema={[breadcrumbSchema(crumbs)]} hasBreadcrumb pageType="ContactPage">
+  <section class="top">
+    <div class="container grid-top">
+      <div>
+        <Breadcrumbs crumbs={crumbs} />
+        <p class="eyebrow">Contact</p>
+        <h1>Contact The Financial Manager</h1>
+        <p class="lead">Call, WhatsApp, email or send the form. Your enquiry goes straight to {site.director.name}, and the first consultation is free.</p>
+
+        <ul class="channels" data-hero-ctas>
+          <li>
+            <a href={telHref} class="channel">
+              <span class="icon-badge"><Icon name="phone" /></span>
+              <span><small>Call</small><strong>{site.phone.display}</strong></span>
+            </a>
+          </li>
+          <li>
+            <a href={waHref()} class="channel" rel="noopener" target="_blank">
+              <span class="icon-badge"><Icon name="chat" /></span>
+              <span><small>WhatsApp</small><strong>Message us</strong></span>
+            </a>
+          </li>
+          <li>
+            <a href={mailHref} class="channel">
+              <span class="icon-badge"><Icon name="mail" /></span>
+              <span><small>Email</small><strong>{site.email}</strong></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="office">
+          <h2>Visit the office</h2>
+          <address>
+            <strong>{site.name}</strong><br />
+            {addressLine()}
+          </address>
+          <p class="hours"><Icon name="clock" />{hours ?? 'Meetings by appointment'}</p>
+          {!hours && <Todo note="Add opening hours in src/config/site.ts → openingHours. They then show here, in the footer and in the LocalBusiness schema." />}
+          <p class="note">Nelson Mandela Avenue is the road many people still know as {site.formerStreetName}. Some maps and GPS units show the old name. It is the same road, and our number, 44, has not changed.</p>
+          <p><a class="btn btn--ghost" href={directionsLink} rel="noopener" target="_blank"><Icon name="pin" />Get directions</a></p>
+        </div>
+        <TrustBar compact />
+      </div>
+      <div>
+        <ContactForm heading="Request a free consultation" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" aria-labelledby="map-h">
+    <div class="container">
+      <h2 id="map-h">Find us in Randhart, Alberton</h2>
+      <p class="lead">Our office is on Nelson Mandela Avenue, the main road through Randhart, south of the Alberton town centre and close to the R59.</p>
+      {/* The map loads when it scrolls into view, so it never slows down the first paint. */}
+      <div class="map" data-map data-src={mapsEmbed}>
+        <div class="map-placeholder">
+          <Icon name="pin" />
+          <p><strong>{site.name}</strong><br />{addressLine()}</p>
+          <a class="btn btn--navy" href={directionsLink} rel="noopener" target="_blank">Open in Google Maps</a>
+        </div>
+        <noscript><p class="noscript"><a href={directionsLink}>View {addressLine()} on Google Maps</a></p></noscript>
+      </div>
+      {!site.googleMapsEmbedUrl && <Todo note="Once the Google Business Profile is verified, paste its embed URL into src/config/site.ts → googleMapsEmbedUrl so the map shows the business listing (name, reviews, directions) rather than an address search. Check that the pin lands on the office." />}
+      {office && (
+        <figure class="office-photo">
+          <Picture src={office.src} alt={office.alt} formats={['avif', 'webp']} width={Math.min(1200, office.src.width)} widths={[480, 800, Math.min(1200, office.src.width)]} sizes="(min-width: 74rem) 72rem, 94vw" loading="lazy" decoding="async" />
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="next-h">
+    <div class="container narrow">
+      <h2 id="next-h">What happens after you contact us</h2>
+      <ol class="steps">
+        <li><strong>We reply.</strong> We get back to you to arrange a time that suits you.</li>
+        <li><strong>Meet and greet.</strong> A free conversation, at the office or online, about what you need and where things stand now.</li>
+        <li><strong>Quote.</strong> A clear quote based on the size of your business and its transaction volume, before any work starts.</li>
+      </ol>
+      <p>Looking for something specific? See our <a href="/services">services</a>, the <a href="/accountant-east-rand">areas we serve</a> or the <a href="/blog">tax guides</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const map = document.querySelector<HTMLElement>('[data-map]');
+  if (map && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const frame = document.createElement('iframe');
+      frame.src = map.dataset.src!;
+      frame.title = 'Map showing The Financial Manager at 44 Nelson Mandela Avenue, Randhart, Alberton';
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.allowFullscreen = true;
+      frame.addEventListener('load', () => map.classList.add('is-loaded'));
+      map.appendChild(frame);
+    }, { rootMargin: '150px' });
+    io.observe(map);
+  }
+</script>
+
+<style>
+  .top { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(2.5rem, 2rem + 2vw, 4rem); background: radial-gradient(50rem 24rem at 100% 0%, var(--green-100), transparent 65%), linear-gradient(180deg, var(--white), var(--paper)); border-bottom: 1px solid var(--line); }
+  .grid-top { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 64rem) { .grid-top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; } }
+  .channels { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 0.75rem; }
+  @media (min-width: 36rem) { .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) and (max-width: 80rem) { .channels { grid-template-columns: 1fr; } }
+  .channels li { margin: 0; }
+  .channel { display: flex; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; height: 100%; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); min-width: 0; }
+  .channel:hover { border-color: var(--green-500); color: var(--ink); }
+  .channel small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.2; }
+  .channel strong { display: block; line-height: 1.3; overflow-wrap: anywhere; font-size: 0.98rem; }
+  .office h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  .office address { margin-bottom: 0.5rem; }
+  .hours { display: flex; align-items: center; gap: 0.45rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .hours :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--green-600); }
+  .note { font-size: 0.93rem; color: var(--muted); max-width: 36rem; }
+  .map { position: relative; margin-top: 1.75rem; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: #eef3ee; aspect-ratio: 16 / 9; min-height: 20rem; box-shadow: var(--shadow); }
+  .map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .map-placeholder { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.75rem; text-align: center; padding: 1.5rem; }
+  .map-placeholder :global(svg) { width: 2.25rem; height: 2.25rem; color: var(--green-600); }
+  .map-placeholder p { margin: 0; }
+  .map.is-loaded .map-placeholder { display: none; }
+  .noscript { position: absolute; left: 0; right: 0; bottom: 1rem; text-align: center; margin: 0; }
+  .office-photo { margin: 1.75rem 0 0; }
+  .office-photo :global(img) { border-radius: var(--radius-lg); width: 100%; height: auto; }
+  .steps { padding-left: 1.3rem; margin-bottom: 1.5rem; }
+  .steps li { margin-bottom: 0.7rem; padding-left: 0.25rem; }
+  .steps li::marker { color: var(--green-700); font-weight: 800; }
+</style>

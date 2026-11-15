@@ -1,0 +1,119 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site } from '../config/site';
+import { cleanPath } from '../lib/paths';
+import { graph, businessSchema, websiteSchema, personSchema, webPageSchema, abs, type PageType } from '../lib/schema';
+
+interface Props {
+  /** Unique per page, at most 60 characters (checked by `npm run audit:seo`). */
+  title: string;
+  /** Unique per page, at most 155 characters. */
+  description: string;
+  ogType?: 'website' | 'article';
+  pageType?: PageType;
+  noindex?: boolean;
+  /** Extra JSON-LD nodes for this page (Service, FAQPage, BreadcrumbList, Article, ...). */
+  schema?: object[];
+  /** Replace the compact Person node with the full one (About page). */
+  person?: object;
+  hasBreadcrumb?: boolean;
+  published?: Date;
+  updated?: Date;
+}
+
+const { title, description, ogType = 'website', pageType, noindex = false, schema = [], person, hasBreadcrumb = false, published, updated } = Astro.props;
+
+const path = cleanPath(Astro.url);
+const canonical = abs(path);
+const ogImage = `${site.url}/og-default.png`;
+const ga4 = import.meta.env.PUBLIC_GA4_ID;
+const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
+
+const jsonLd = graph(
+  businessSchema(),
+  websiteSchema(),
+  person ?? personSchema(),
+  webPageSchema({ type: pageType, path, title, description, updated, hasBreadcrumb }),
+  ...schema,
+);
+---
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <Font cssVariable="--font-sans" preload />
+    <meta name="theme-color" content="#0c2340" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="geo.region" content="ZA-GP" />
+    <meta name="geo.placename" content={`${site.address.suburb}, ${site.address.city}`} />
+    {site.geo && <meta name="geo.position" content={`${site.geo.lat};${site.geo.lng}`} />}
+    {site.geo && <meta name="ICBM" content={`${site.geo.lat}, ${site.geo.lng}`} />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_ZA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: accountants and tax practitioners in Randhart, Alberton`} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {updated && <meta property="article:modified_time" content={updated.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {/* Google Search Console: set PUBLIC_GSC_VERIFICATION in Vercel (README → "Search Console"). */}
+    {gsc && <meta name="google-site-verification" content={gsc} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {/* GA4: set PUBLIC_GA4_ID in Vercel. The tag loads once the page is idle, so it never delays rendering. */}
+    {ga4 && (
+      <script is:inline define:vars={{ ga4 }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', ga4);
+        const load = () => {
+          const s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+          s.async = true;
+          document.head.appendChild(s);
+        };
+        addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 4000 }) : setTimeout(load, 2500)));
+        // Count the enquiries that never touch the form: calls, WhatsApp chats and emails.
+        document.addEventListener('click', (e) => {
+          const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me"], a[href^="mailto:"]');
+          if (!a) return;
+          const kind = a.href.startsWith('tel:') ? 'click_to_call' : a.href.includes('wa.me') ? 'click_whatsapp' : 'click_email';
+          gtag('event', kind, { link_url: a.href, page_path: location.pathname });
+        });
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar />
+  </body>
+</html>

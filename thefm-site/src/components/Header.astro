@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { mainNav, AREAS_HUB } from '../data/nav';
+import { site, telHref } from '../config/site';
+import { cleanPath } from '../lib/paths';
+
+const path = cleanPath(Astro.url);
+const isActive = (href: string) =>
+  path === href ||
+  path.startsWith(href + '/') ||
+  (href === AREAS_HUB && path.startsWith('/accountant-')) ||
+  (href === '/services' && path === '/xero-accountant-johannesburg');
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label={`${site.name}, home`}><Logo /></a>
+    <nav aria-label="Main" class="nav" id="main-nav">
+      <ul>
+        {mainNav.map((n) => <li><a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="phone" href={telHref}><Icon name="phone" /><span>{site.phone.display}</span></a>
+    <a class="btn btn--primary cta" href="/contact#enquiry">Free consultation</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const nav = document.getElementById('main-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('open', open);
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgb(248 248 244 / 0.94); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 0.75rem; min-height: 4.25rem; position: relative; }
+  .brand { text-decoration: none; margin-right: auto; }
+  .nav ul { list-style: none; display: flex; gap: 0.15rem; margin: 0; padding: 0; }
+  .nav li { margin: 0; }
+  .nav a { display: block; padding: 0.55rem 0.8rem; border-radius: 999px; color: var(--navy-900); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .nav a:hover { background: var(--navy-100); }
+  .nav a[aria-current='page'] { background: var(--green-100); color: var(--green-800); }
+  .phone { display: none; align-items: center; gap: 0.4rem; padding: 0.55rem 0.6rem; color: var(--navy-900); font-weight: 700; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+  .phone:hover { color: var(--green-700); }
+  .phone :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--green-600); }
+  .cta { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.93rem; }
+  .menu-btn { display: none; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--navy-900); place-items: center; cursor: pointer; flex: none; }
+  @media (min-width: 68rem) { .phone { display: inline-flex; } }
+  @media (max-width: 56rem) {
+    .menu-btn { display: inline-grid; }
+    .nav { display: none; position: absolute; left: 0.75rem; right: 0.75rem; top: calc(100% + 0.5rem); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 0.6rem; }
+    .nav.open { display: block; }
+    .nav ul { flex-direction: column; gap: 0.1rem; }
+    .nav a { padding: 0.85rem 1rem; font-size: 1.05rem; }
+  }
+  @media (max-width: 30rem) { .cta { display: none; } }
+</style>

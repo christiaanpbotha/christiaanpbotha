@@ -1,0 +1,60 @@
+---
+/**
+ * Privacy notice (POPIA). It states only what this website actually does.
+ * TODO: Henk to review and approve this wording, and to add the name of the practice's
+ * Information Officer if one has been registered with the Information Regulator.
+ */
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site, mailHref, telHref, addressLine } from '../config/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Privacy notice', href: '/privacy' }];
+const usesAnalytics = Boolean(import.meta.env.PUBLIC_GA4_ID);
+const usesTurnstile = Boolean(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY);
+const updated = new Date('2026-11-15');
+---
+<Base
+  title="Privacy Notice | The Financial Manager"
+  description="How The Financial Manager's website handles your personal information: what the enquiry form collects, why, who receives it and how to contact us about it."
+  schema={[breadcrumbSchema(crumbs)]}
+  hasBreadcrumb
+  updated={updated}
+>
+  <section class="section">
+    <div class="container narrow prose">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1>Privacy notice</h1>
+      <p class="lead">This notice explains what personal information this website collects, why, and what happens to it. It applies to {site.url.replace('https://', '')}.</p>
+
+      <h2>Who we are</h2>
+      <p>{site.name}, {addressLine()}. You can reach us on <a href={telHref}>{site.phone.display}</a> or at <a href={mailHref}>{site.email}</a>.</p>
+
+      <h2>What we collect, and why</h2>
+      <p><strong>The enquiry form.</strong> When you send the form we receive your name, phone number, email address, the service you are interested in and your message. We use these details for one purpose: to reply to your enquiry and, if you decide to go ahead, to arrange a consultation.</p>
+      <p><strong>Calls, WhatsApp messages and emails.</strong> If you contact us directly, we receive whatever you choose to tell us, and use it for the same purpose.</p>
+      {usesAnalytics && (
+        <p><strong>Website statistics.</strong> We use Google Analytics to see how the website is used, for example which pages are visited. It uses cookies and collects information about your device and visit. It does not tell us who you are.</p>
+      )}
+      {usesTurnstile && (
+        <p><strong>Spam protection.</strong> The enquiry form uses Cloudflare Turnstile to tell people from automated programs. Cloudflare processes technical information about your browser for that purpose.</p>
+      )}
+
+      <h2>Who receives your information</h2>
+      <p>Enquiries are delivered by email to {site.name}. We use service providers to host this website and to deliver that email. We do not sell your information, and we do not add you to a mailing list.</p>
+
+      <h2>How long we keep it</h2>
+      <p>If you do not become a client, we keep your enquiry only for as long as we need it to deal with your request. If you become a client, your information is kept in line with the record-keeping periods that tax and company law require.</p>
+
+      <h2>Your rights</h2>
+      <p>Under the Protection of Personal Information Act (POPIA) you may ask what personal information we hold about you, ask us to correct or delete it, and object to how it is used. To do so, contact us using the details above. You also have the right to complain to the Information Regulator of South Africa.</p>
+
+      <h2>Changes to this notice</h2>
+      <p>If we change how the website handles personal information, we will update this page.</p>
+      <p class="muted">Last updated {updated.toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .prose h1 { margin-bottom: 0.4em; }
+</style>

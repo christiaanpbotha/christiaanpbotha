@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/nav';
+import { site, telHref } from '../config/site';
+---
+<Base title="Page Not Found | The Financial Manager" description="This page does not exist or has moved. Find our accounting and tax services, the areas we serve, our tax guides and our contact details here." noindex>
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Error 404</p>
+      <h1>We cannot find that page</h1>
+      <p class="lead">The page may have moved when we rebuilt the website, or the address may have been typed incorrectly. Here is where most people are heading.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">Go to the home page <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="/contact">Contact us</a>
+        <a class="btn btn--ghost" href={telHref}><Icon name="phone" />Call {site.phone.display}</a>
+      </div>
+      <h2>Services</h2>
+      <ul class="links">
+        {services.map((s) => <li><a href={s.path}>{s.name}</a></li>)}
+      </ul>
+      <h2>Also useful</h2>
+      <ul class="links">
+        <li><a href="/accountant-east-rand">Areas we serve</a></li>
+        <li><a href="/blog">Tax and accounting guides</a></li>
+        <li><a href="/about">About Henk Botha and the practice</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  h2 { font-size: 1.25rem; margin-top: 2.5rem; }
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+  @media (min-width: 36rem) { .links { grid-template-columns: 1fr 1fr; } }
+  .links li { margin: 0; }
+  .links a { display: inline-block; padding-block: 0.45rem; font-weight: 600; }
+</style>

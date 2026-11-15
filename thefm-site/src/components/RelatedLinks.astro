@@ -1,0 +1,36 @@
+---
+/** Internal linking block: every service and every area, minus the page you are on. */
+import { services, areas } from '../data/nav';
+import Icon from './Icon.astro';
+interface Props { excludeService?: string; excludeArea?: string; serviceHeading?: string; areaHeading?: string }
+const { excludeService, excludeArea, serviceHeading = 'More services', areaHeading = 'Areas we serve' } = Astro.props;
+---
+<div class="related">
+  <section aria-labelledby="rel-s">
+    <h2 id="rel-s">{serviceHeading}</h2>
+    <ul>
+      {services.filter((s) => s.slug !== excludeService).map((s) => (
+        <li><a href={s.path}><Icon name={s.icon} />{s.name}</a></li>
+      ))}
+    </ul>
+  </section>
+  <section aria-labelledby="rel-a">
+    <h2 id="rel-a">{areaHeading}</h2>
+    <ul>
+      {areas.filter((a) => a.slug !== excludeArea).map((a) => (
+        <li><a href={`/${a.slug}`}><Icon name="pin" />Accountant in {a.name === 'East Rand' ? 'the East Rand' : a.name}</a></li>
+      ))}
+    </ul>
+  </section>
+</div>
+<style>
+  .related { display: grid; gap: 2rem; }
+  @media (min-width: 48rem) { .related { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+  h2 { font-size: 1.25rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  @media (min-width: 30rem) { ul { grid-template-columns: 1fr 1fr; } }
+  li { margin: 0; }
+  a { display: flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.6rem 0.9rem; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--navy-900); font-weight: 600; font-size: 0.93rem; line-height: 1.3; }
+  a:hover { border-color: var(--green-500); color: var(--green-800); }
+  a :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--green-600); flex: none; }
+</style>

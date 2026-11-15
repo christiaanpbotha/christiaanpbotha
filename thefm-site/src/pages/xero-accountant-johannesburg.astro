@@ -1,0 +1,11 @@
+---
+// The cloud accounting service page lives at a keyword URL of its own instead of /services/cloud-accounting.
+import { getEntry } from 'astro:content';
+import ServicePage from '../components/ServicePage.astro';
+import { serviceBySlug } from '../data/nav';
+
+const meta = serviceBySlug('cloud-accounting')!;
+const entry = await getEntry('services', 'cloud-accounting');
+if (!entry) throw new Error('Missing content file: src/content/services/cloud-accounting.md');
+---
+<ServicePage entry={entry} meta={meta} />

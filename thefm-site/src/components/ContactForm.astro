@@ -1,0 +1,134 @@
+---
+/**
+ * The enquiry form: name, phone, email, service, message.
+ * Posts to /api/contact (a Vercel function that emails Henk). Spam protection is layered:
+ * a honeypot field, a minimum fill time, and Cloudflare Turnstile when PUBLIC_TURNSTILE_SITE_KEY is set.
+ * Works without JavaScript too: the form then posts normally and the function redirects to /thank-you.
+ */
+import { serviceOptions } from '../data/nav';
+import { site, telHref, waHref } from '../config/site';
+import { cleanPath } from '../lib/paths';
+import Icon from './Icon.astro';
+import Testimonial from './Testimonial.astro';
+
+interface Props {
+  id?: string;
+  /** Pre-selects the "Service" dropdown (use the service's name from src/data/nav.ts). */
+  preselect?: string;
+  heading?: string;
+  headingLevel?: 'h2' | 'h3';
+  testimonialIndex?: number;
+}
+const { id = 'enquiry', preselect, heading = 'Get a free consultation', headingLevel = 'h2', testimonialIndex = 0 } = Astro.props;
+const Heading = headingLevel;
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+<div class="form-card" id={id}>
+  <Heading class="form-title">{heading}</Heading>
+  <p class="form-sub">Tell us what you need help with. Henk replies personally, and the first meeting costs nothing.</p>
+  <form class="enquiry-form" action="/api/contact" method="post" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for={`${id}-name`}>Name</label>
+        <input class="input" id={`${id}-name`} name="name" type="text" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Phone</label>
+        <input class="input" id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" />
+      </div>
+    </div>
+    <div class="field">
+      <label for={`${id}-email`}>Email</label>
+      <input class="input" id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="160" />
+    </div>
+    <div class="field">
+      <label for={`${id}-service`}>Service</label>
+      <select class="input" id={`${id}-service`} name="service">
+        {serviceOptions.map((o) => <option value={o} selected={o === (preselect ?? 'Not sure yet')}>{o}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for={`${id}-message`}>Message <span class="opt">(optional)</span></label>
+      <textarea class="input" id={`${id}-message`} name="message" rows="3" maxlength="2000"></textarea>
+    </div>
+    {/* Honeypot: hidden from people and assistive tech, filled in by bots. */}
+    <div class="hp" aria-hidden="true">
+      <label for={`${id}-company-website`}>Company website</label>
+      <input id={`${id}-company-website`} name="company_website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="started" value="" />
+    <input type="hidden" name="page" value={cleanPath(Astro.url)} />
+    {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-size="flexible"></div>}
+    <button class="btn btn--primary submit" type="submit">Request my free consultation <Icon name="arrow" /></button>
+    <p class="status" role="status" aria-live="polite"></p>
+    <p class="fine">We use your details only to reply to you. <a href="/privacy">Privacy notice</a></p>
+  </form>
+  <p class="alt">
+    Rather talk now? <a href={telHref}>Call {site.phone.display}</a> or <a href={waHref()} rel="noopener" target="_blank">WhatsApp</a>.
+  </p>
+  <Testimonial index={testimonialIndex} />
+</div>
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.enquiry-form').forEach((form) => {
+    const started = form.querySelector<HTMLInputElement>('input[name="started"]');
+    if (started) started.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = button.innerHTML;
+
+    const say = (text: string, kind: 'ok' | 'error') => {
+      status.textContent = text;
+      status.className = `status is-${kind}`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll<HTMLInputElement>('[required]')];
+      fields.forEach((el) => el.removeAttribute('aria-invalid'));
+      const invalid = fields.find((el) => !el.checkValidity());
+      if (invalid) {
+        invalid.setAttribute('aria-invalid', 'true');
+        say(invalid.type === 'email' ? 'Please enter a valid email address.' : `Please fill in your ${invalid.name}.`, 'error');
+        invalid.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || 'send-failed');
+        form.reset();
+        if (started) started.value = String(Date.now());
+        say('Thank you. Your message is on its way and Henk will be in touch shortly.', 'ok');
+        (window as any).gtag?.('event', 'generate_lead', { form_location: location.pathname });
+      } catch {
+        say('Sorry, that did not send. Please call or WhatsApp us on +27 71 133 9659.', 'error');
+      } finally {
+        button.disabled = false;
+        button.innerHTML = label;
+      }
+    });
+  });
+</script>
+
+<style>
+  .form-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.25rem, 1rem + 1.5vw, 2rem); box-shadow: var(--shadow-lg); scroll-margin-top: 5.5rem; }
+  .form-title { font-size: 1.45rem; margin-bottom: 0.35rem; }
+  .form-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+  .row { display: grid; gap: 0 1rem; }
+  @media (min-width: 30rem) { .row { grid-template-columns: 1fr 1fr; } }
+  .opt { font-weight: 500; color: var(--muted); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .submit { width: 100%; margin-top: 0.25rem; }
+  .fine { font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0; text-align: center; }
+  .status { margin: 0.75rem 0 0; font-weight: 600; font-size: 0.95rem; }
+  .status:empty { display: none; }
+  .status.is-ok { padding: 0.75rem 1rem; border-radius: 0.75rem; background: var(--green-100); color: var(--green-800); }
+  .status.is-error { padding: 0.75rem 1rem; border-radius: 0.75rem; background: #fdecea; color: var(--red-700); }
+  .alt { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.93rem; text-align: center; color: var(--muted); }
+  .cf-turnstile { margin-bottom: 1rem; }
+  :global(.input[aria-invalid='true']) { border-color: var(--red-700); }
+</style>

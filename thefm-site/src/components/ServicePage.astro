@@ -1,0 +1,91 @@
+---
+/** Renders one entry of the `services` collection. Used by /services/[slug] and /xero-accountant-johannesburg. */
+import { render, getCollection, type CollectionEntry } from 'astro:content';
+import Landing from '../layouts/Landing.astro';
+import Icon from './Icon.astro';
+import Todo from './Todo.astro';
+import { serviceSchema } from '../lib/schema';
+import { areaBySlug, type ServiceMeta } from '../data/nav';
+import { areasServed } from '../config/site';
+
+interface Props { entry: CollectionEntry<'services'>; meta: ServiceMeta }
+const { entry, meta } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services' },
+  { name: meta.name, href: meta.path },
+];
+const areaLinks = d.areas.map((slug) => {
+  const a = areaBySlug(slug);
+  if (!a) throw new Error(`services/${entry.id}.md lists unknown area "${slug}"`);
+  return a;
+});
+const allPosts = await getCollection('blog');
+const posts = d.posts.map((slug) => {
+  const post = allPosts.find((x) => x.id === slug);
+  if (!post) throw new Error(`services/${entry.id}.md lists unknown post "${slug}"`);
+  return post;
+});
+const schema = [serviceSchema({ name: d.h1, serviceType: d.serviceType, description: d.description, path: meta.path, areas: areasServed })];
+---
+<Landing
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  intro={d.intro}
+  eyebrow={d.eyebrow}
+  crumbs={crumbs}
+  faqs={d.faqs}
+  faqHeading={`${meta.name}: frequently asked questions`}
+  updated={d.updated}
+  schema={schema}
+  preselect={meta.name}
+  waText={`Hi Henk, I would like to find out more about ${meta.name.toLowerCase()}.`}
+  excludeService={meta.slug}
+>
+  <Content />
+  <Fragment slot="after">
+    {d.verify.length > 0 && (
+      <Todo note={`Figures on this page to verify before launch: ${d.verify.map((v) => `${v.claim} (${v.source})`).join(' · ')}`} />
+    )}
+    {posts.length > 0 && (
+      <section class="block" aria-labelledby="guides-h">
+        <h2 id="guides-h">Related guides</h2>
+        <ul class="guide-list">
+          {posts.map((post) => (
+            <li><a href={`/blog/${post.id}`}><Icon name="doc" /><span><strong>{post.data.h1}</strong><small>{post.data.description}</small></span></a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {areaLinks.length > 0 && (
+      <section class="block" aria-labelledby="where-h">
+        <h2 id="where-h">Where we offer {meta.name.toLowerCase()}</h2>
+        <p>In person from our Randhart office, and online for clients anywhere in South Africa.</p>
+        <ul class="chips">
+          {areaLinks.map((a) => <li><a href={`/${a.slug}`}><Icon name="pin" />{a.name}</a></li>)}
+        </ul>
+      </section>
+    )}
+  </Fragment>
+</Landing>
+
+<style>
+  .block { margin-top: 3rem; max-width: 46rem; }
+  .block h2 { font-size: 1.4rem; }
+  .guide-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .guide-list li { margin: 0; }
+  .guide-list a { display: flex; gap: 0.85rem; padding: 1rem 1.15rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+  .guide-list a:hover { border-color: var(--green-500); }
+  .guide-list :global(svg) { width: 1.35rem; height: 1.35rem; color: var(--green-600); flex: none; margin-top: 0.15rem; }
+  .guide-list strong { display: block; line-height: 1.35; }
+  .guide-list small { display: block; color: var(--muted); font-size: 0.9rem; line-height: 1.45; margin-top: 0.2rem; }
+  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chips li { margin: 0; }
+  .chips a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.45rem 1rem; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--navy-900); font-weight: 650; font-size: 0.93rem; text-decoration: none; }
+  .chips a:hover { border-color: var(--green-500); color: var(--green-800); }
+  .chips :global(svg) { width: 1rem; height: 1rem; color: var(--green-600); }
+</style>

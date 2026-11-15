@@ -1,0 +1,74 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, telHref, mailHref, mapsLink, addressLine, hoursText, waHref } from '../config/site';
+import { services, areas } from '../data/nav';
+const year = new Date().getFullYear();
+const hours = hoursText();
+---
+<footer class="site-footer">
+  <div class="container cols">
+    <div class="about">
+      <a href="/" class="brand" aria-label={`${site.name}, home`}><Logo inverse /></a>
+      <p>Accountants and a registered tax practitioner with SARS. In person across Alberton and the East Rand, online everywhere else in South Africa.</p>
+      {/* NAP: printed from src/config/site.ts so it always matches the Google Business Profile and citations. */}
+      <address class="nap">
+        <strong>{site.name}</strong>
+        <a href={mapsLink} rel="noopener" target="_blank"><Icon name="pin" /><span>{addressLine()}</span></a>
+        <a href={telHref} class="tel"><Icon name="phone" /><span>{site.phone.display}</span></a>
+        <a href={mailHref}><Icon name="mail" /><span>{site.email}</span></a>
+        <a href={waHref()} rel="noopener" target="_blank"><Icon name="chat" /><span>WhatsApp us</span></a>
+        <span class="hours"><Icon name="clock" /><span>{hours ?? 'Meetings by appointment'}</span></span>
+      </address>
+    </div>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>
+        {services.map((s) => <li><a href={s.path}>{s.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Areas we serve">
+      <h2>Areas we serve</h2>
+      <ul>
+        {areas.map((a) => <li><a href={`/${a.slug}`}>Accountant {a.name}</a></li>)}
+      </ul>
+    </nav>
+    <nav aria-label="Practice">
+      <h2>Practice</h2>
+      <ul>
+        <li><a href="/about">About Henk Botha</a></li>
+        <li><a href="/blog">Tax &amp; accounting guides</a></li>
+        <li><a href="/contact">Contact &amp; directions</a></li>
+        <li><a href="/privacy">Privacy notice</a></li>
+        {site.googleReviewUrl && <li><a href={site.googleReviewUrl} rel="noopener" target="_blank">Review us on Google</a></li>}
+        {site.social.map((s) => <li><a href={s.url} rel="noopener me" target="_blank">{s.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="container base">
+    <p>© {year} {site.legalName ?? site.name}{site.companyRegNo ? ` · Reg. no. ${site.companyRegNo}` : ''}. All rights reserved.</p>
+    <p>The guides on this site are general information, not advice for your specific situation.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy-950); color: #b7c6d6; padding-top: 3.5rem; font-size: 0.95rem; }
+  .site-footer a { color: #dbe5f0; text-decoration: none; }
+  .site-footer a:hover { color: #7fd9ad; text-decoration: underline; }
+  .cols { display: grid; gap: 2.25rem; }
+  @media (min-width: 40rem) { .cols { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (min-width: 64rem) { .cols { grid-template-columns: 1.7fr 1.15fr 1fr 1fr; } .about { grid-column: auto; } }
+  .brand { display: inline-block; }
+  .about p { margin: 1rem 0 1.25rem; max-width: 26rem; }
+  h2 { color: #fff; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin: 0; }
+  li a { display: inline-block; padding-block: 0.35rem; }
+  .nap { font-style: normal; display: grid; gap: 0.5rem; justify-items: start; }
+  .nap strong { color: #fff; font-size: 1.02rem; }
+  .nap a, .hours { display: inline-flex; align-items: flex-start; gap: 0.55rem; padding-block: 0.15rem; }
+  .nap :global(svg) { width: 1.05rem; height: 1.05rem; color: #7fd9ad; flex: none; margin-top: 0.22rem; }
+  .tel { font-weight: 700; color: #fff !important; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 2.75rem; padding-block: 1.5rem; font-size: 0.85rem; color: #9db0c4; }
+  .base p { margin: 0; }
+</style>
