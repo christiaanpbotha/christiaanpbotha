@@ -124,19 +124,19 @@ const office = photo('office');
   .grid-top { display: grid; gap: 2.5rem; align-items: start; }
   @media (min-width: 64rem) { .grid-top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3.5rem; } }
   .channels { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 0.75rem; }
-  @media (min-width: 36rem) { .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 64rem) and (max-width: 80rem) { .channels { grid-template-columns: 1fr; } }
+  @media (min-width: 44rem) and (max-width: 63.99rem) { .channels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .channels { max-width: 26rem; } }
   .channels li { margin: 0; }
   .channel { display: flex; align-items: center; gap: 0.8rem; padding: 0.85rem 1rem; height: 100%; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); min-width: 0; }
   .channel:hover { border-color: var(--green-500); color: var(--ink); }
   .channel small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.2; }
-  .channel strong { display: block; line-height: 1.3; overflow-wrap: anywhere; font-size: 0.98rem; }
+  .channel strong { display: block; line-height: 1.3; overflow-wrap: anywhere; font-size: 1.02rem; }
   .office h2 { font-size: 1.3rem; margin-bottom: 0.5rem; }
   .office address { margin-bottom: 0.5rem; }
   .hours { display: flex; align-items: center; gap: 0.45rem; color: var(--muted); margin-bottom: 0.75rem; }
   .hours :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--green-600); }
   .note { font-size: 0.93rem; color: var(--muted); max-width: 36rem; }
-  .map { position: relative; margin-top: 1.75rem; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: #eef3ee; aspect-ratio: 16 / 9; min-height: 20rem; box-shadow: var(--shadow); }
+  .map { position: relative; margin-top: 1.75rem; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); background: #eef3ee; height: clamp(20rem, 48vw, 30rem); box-shadow: var(--shadow); }
   .map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .map-placeholder { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.75rem; text-align: center; padding: 1.5rem; }
   .map-placeholder :global(svg) { width: 2.25rem; height: 2.25rem; color: var(--green-600); }

@@ -71,12 +71,16 @@ An employee qualifies if he or she:
 
 The amount depends on the employee's monthly remuneration, and on whether the employee is in the first or the second 12 months of the incentive. These amounts have applied since 1 April 2025.
 
+<div class="table-wrap">
+
 | Monthly remuneration | First 12 months | Second 12 months |
 | --- | --- | --- |
 | Less than R2,500 | 60% of remuneration | 30% of remuneration |
 | R2,500 to R5,499 | R1,500 | R750 |
 | R5,500 to R7,499 | R1,500 less 75% of the amount above R5,500 | R750 less 37.5% of the amount above R5,500 |
 | R7,500 or more | Nil | Nil |
+
+</div>
 
 ### Three examples
 

@@ -63,10 +63,13 @@ const hours = hoursText();
   h2 { color: #fff; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
   ul { list-style: none; padding: 0; margin: 0; }
   li { margin: 0; }
-  li a { display: inline-block; padding-block: 0.35rem; }
+  li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  @media (min-width: 64rem) { li a { min-height: 2.1rem; } }
   .nap { font-style: normal; display: grid; gap: 0.5rem; justify-items: start; }
   .nap strong { color: #fff; font-size: 1.02rem; }
-  .nap a, .hours { display: inline-flex; align-items: flex-start; gap: 0.55rem; padding-block: 0.15rem; }
+  .nap a, .hours { display: inline-flex; align-items: flex-start; gap: 0.55rem; padding-block: 0.6rem; }
+  .nap { gap: 0; }
+  .nap strong { margin-bottom: 0.25rem; }
   .nap :global(svg) { width: 1.05rem; height: 1.05rem; color: #7fd9ad; flex: none; margin-top: 0.22rem; }
   .tel { font-weight: 700; color: #fff !important; }
   .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; border-top: 1px solid rgb(255 255 255 / 0.12); margin-top: 2.75rem; padding-block: 1.5rem; font-size: 0.85rem; color: #9db0c4; }

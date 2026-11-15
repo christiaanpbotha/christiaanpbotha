@@ -53,8 +53,11 @@ for (const width of widths) {
         if (!clipped && (r.right > vw + 1 || r.left < -1) && !el.closest('.hp')) {
           problems.push(`<${el.tagName.toLowerCase()} class="${el.className}"> sticks out (${Math.round(r.left)}–${Math.round(r.right)}px)`);
         }
-        if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && el.type !== 'hidden' && parseFloat(style.fontSize) < 16) problems.push(`<${el.tagName.toLowerCase()}> font-size ${style.fontSize} (iOS will zoom)`);
-        if (/^(A|BUTTON)$/.test(el.tagName) && el.closest('nav.crumbs, .prose, p, small, figcaption, address') === null && (r.height < 40) && style.display !== 'inline') problems.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): "${(el.textContent || '').trim().slice(0, 30)}"`);
+        if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && el.type !== 'hidden' && !el.closest('.hp') && parseFloat(style.fontSize) < 16) problems.push(`<${el.tagName.toLowerCase()}> font-size ${style.fontSize} (iOS will zoom)`);
+        // Stand-alone links and buttons: 40px or taller. Links inside running text are exempt, and the
+        // map labels (which carry an enlarged invisible hit area) must meet the 24px WCAG 2.2 minimum.
+        const minTap = el.closest('.area-map') ? 24 : 40;
+        if (/^(A|BUTTON)$/.test(el.tagName) && el.closest('nav.crumbs, .prose, p, small, figcaption') === null && r.height < minTap && style.display !== 'inline') problems.push(`small tap target (${Math.round(r.width)}×${Math.round(r.height)}): "${(el.textContent || '').trim().slice(0, 30)}"`);
       }
       return [...new Set(problems)].slice(0, 8);
     });

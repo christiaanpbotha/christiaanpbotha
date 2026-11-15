@@ -57,11 +57,15 @@ If you trade in your own name, there is no separate business return. The income 
 
 SARS announces new filing dates every year. For the 2026 season they were:
 
+<div class="table-wrap">
+
 | Who | Filing window |
 | --- | --- |
 | Individuals who are not provisional taxpayers | 13 July to 23 October 2026 |
 | Provisional taxpayers | 13 July 2026 to 22 January 2027 |
 | Companies | Within 12 months of the financial year-end |
+
+</div>
 
 Provisional tax payments fall at the end of August and the end of February for anyone with a February year-end. Our guides to [the 2026 tax season](/blog/tax-season-2026-deadlines-individuals) and [provisional tax](/blog/provisional-tax-explained) explain each date in detail.
 

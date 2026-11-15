@@ -61,6 +61,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-size="flexible"></div>}
     <button class="btn btn--primary submit" type="submit">Request my free consultation <Icon name="arrow" /></button>
     <p class="status" role="status" aria-live="polite"></p>
+    <noscript><p class="fine">If the form does not send, please call or WhatsApp us on {site.phone.display}.</p></noscript>
     <p class="fine">We use your details only to reply to you. <a href="/privacy">Privacy notice</a></p>
   </form>
   <p class="alt">
@@ -122,7 +123,8 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   @media (min-width: 30rem) { .row { grid-template-columns: 1fr 1fr; } }
   .opt { font-weight: 500; color: var(--muted); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .submit { width: 100%; margin-top: 0.25rem; }
+  .hp input { font-size: 16px; }
+  .submit { width: 100%; margin-top: 0.25rem; white-space: normal; text-align: center; padding-inline: 1rem; }
   .fine { font-size: 0.84rem; color: var(--muted); margin: 0.75rem 0 0; text-align: center; }
   .status { margin: 0.75rem 0 0; font-weight: 600; font-size: 0.95rem; }
   .status:empty { display: none; }

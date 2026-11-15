@@ -2,7 +2,8 @@
 /**
  * Floating pill action bar for phones: Call, WhatsApp, Free consultation.
  * It stays hidden until the page's own CTA buttons (marked data-hero-ctas) have scrolled away,
- * and it hides again while the enquiry form or the footer is on screen so it never covers them.
+ * and it hides again while the enquiry form or the footer (which has its own contact links) is on screen,
+ * so it never covers them.
  */
 import Icon from './Icon.astro';
 import { telHref, waHref } from '../config/site';
@@ -30,7 +31,7 @@ import { telHref, waHref } from '../config/site';
     };
     if (hero) new IntersectionObserver(([e]) => { state.pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; update(); }).observe(hero);
     if (form) new IntersectionObserver(([e]) => { state.formVisible = e.isIntersecting; update(); }, { threshold: 0.15 }).observe(form);
-    const footer = document.querySelector('.site-footer .nap');
+    const footer = document.querySelector('.site-footer');
     if (footer) new IntersectionObserver(([e]) => { state.footerVisible = e.isIntersecting; update(); }).observe(footer);
     if (!hero) addEventListener('scroll', () => { state.pastHero = scrollY > 480; update(); }, { passive: true });
     update();
@@ -43,5 +44,6 @@ import { telHref, waHref } from '../config/site';
   .mb-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.9rem; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
   .mb-btn :global(svg) { width: 1.05rem; height: 1.05rem; flex: none; }
   .mb-primary { flex: 1.6; background: var(--th-accent); color: var(--th-accent-fg); }
+  @media (max-width: 22.5rem) { .mb-btn { font-size: 0.82rem; gap: 0.25rem; } .mb-btn :global(svg) { width: 0.95rem; height: 0.95rem; } }
   @media (min-width: 48rem) { .mobile-bar { display: none; } }
 </style>

@@ -14,7 +14,8 @@
     "keywords": "node scripts/keyword-map.mjs",
     "todos": "node scripts/list-todos.mjs",
     "check:mobile": "node scripts/check-mobile.mjs",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "test:contact": "node scripts/test-contact.mjs"
   },
   "engines": {
     "node": ">=22.23.4"

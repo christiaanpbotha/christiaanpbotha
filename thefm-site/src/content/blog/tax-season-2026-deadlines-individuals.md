@@ -44,12 +44,16 @@ This guide sets out the dates, who had to file, and what to do if you are readin
 
 ## Tax season 2026 at a glance
 
+<div class="table-wrap">
+
 | Taxpayer | Filing window |
 | --- | --- |
 | Auto-assessment notices sent by SARS | 1 to 12 July 2026 |
 | Individuals who are not provisional taxpayers | 13 July to 23 October 2026 |
 | Provisional taxpayers | 13 July 2026 to 22 January 2027 |
 | Trusts | 19 September 2026 to 22 January 2027 |
+
+</div>
 
 If you earn only a salary, your deadline was **23 October 2026**. If you are a provisional taxpayer, for example because you have rental, business or freelance income, you have until **22 January 2027**.
 

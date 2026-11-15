@@ -44,6 +44,8 @@ One of the first decisions a new business owner makes is also one of the least u
 
 ## Side by side
 
+<div class="table-wrap">
+
 | | Sole proprietor | Pty Ltd |
 | --- | --- | --- |
 | Legal status | No separate entity | Separate legal person |
@@ -55,6 +57,8 @@ One of the first decisions a new business owner makes is also one of the least u
 | Bringing in partners or investors | Difficult | Shares can be issued or sold |
 | Selling the business | You sell the assets | You can sell the shares |
 | If the owner dies | The business ends with the owner | The company continues |
+
+</div>
 
 ## Tax: where the difference really lies
 

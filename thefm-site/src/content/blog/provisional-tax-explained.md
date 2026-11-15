@@ -62,11 +62,15 @@ So a salaried employee who earns a few thousand rand in bank interest is not a p
 
 For individuals, and for companies with a February year-end, the tax year runs from 1 March to the end of February.
 
+<div class="table-wrap">
+
 | Payment | When | What you pay |
 | --- | --- | --- |
 | First | Within six months of the start of the year: end of August | Half of the estimated tax for the year, less PAYE already paid |
 | Second | By the end of the tax year: end of February | The full estimated tax for the year, less the first payment and PAYE |
 | Third (voluntary) | Seven months after year-end: end of September | A top-up, to avoid interest if the first two payments fell short |
+
+</div>
 
 For the 2027 year of assessment, which runs from 1 March 2026 to 28 February 2027, the first payment was due on 31 August 2026. The second is due at the end of February 2027. Because 28 February 2027 is a Sunday, it must reach SARS by Friday 26 February. The voluntary third payment is due by 30 September 2027.
 
