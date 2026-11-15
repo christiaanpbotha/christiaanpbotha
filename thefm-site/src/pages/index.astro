@@ -201,7 +201,7 @@ const faqs: Faq[] = [
 <style>
   .hero { padding-block: clamp(2rem, 1rem + 4vw, 4.5rem); background: radial-gradient(60rem 30rem at 85% -10%, var(--green-100), transparent 60%), linear-gradient(180deg, var(--white), var(--paper)); border-bottom: 1px solid var(--line); }
   .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 3.5rem; } }
+  @media (min-width: 64rem) { .hero-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; } }
   .hero .lead { margin-bottom: 1.75rem; }
 
   .svc-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.1rem; }
@@ -230,7 +230,7 @@ const faqs: Faq[] = [
   @media (min-width: 62rem) { .areas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; } }
   .areas :global(.area-map) { margin: 0; }
   .area-list { list-style: none; padding: 0; margin: 1.75rem 0 0; display: grid; gap: 0.6rem; }
-  @media (min-width: 34rem) { .area-list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 34rem) { .area-list { grid-template-columns: 1fr 1fr; } .area-list li:first-child { grid-column: 1 / -1; } }
   .area-list li { margin: 0; }
   .area-list a { display: flex; gap: 0.7rem; padding: 0.8rem 1rem; height: 100%; border-radius: var(--radius-sm); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
   .area-list a:hover { border-color: var(--green-500); }

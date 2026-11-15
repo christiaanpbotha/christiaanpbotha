@@ -63,4 +63,4 @@ A request for supporting documents or a notice of penalties is unsettling, but i
 
 ## Getting started
 
-Call, WhatsApp or send the form on this page. The first conversation is free. We then quote on what your return involves or, for a business, on its size and transaction volume. You deal with Henk Botha, who has more than 18 years of experience, from start to finish.
+Call, WhatsApp or send the form on this page. The first conversation is free. We then quote on what your return involves or, for a business, on its size and transaction volume. The Financial Manager is a registered tax practitioner with SARS and brings more than 18 years of experience.

@@ -62,4 +62,4 @@ For builders, electricians, plumbers and installers we keep things simple: slips
 
 Our office is in Randhart, Alberton, on the other side of Germiston. You are welcome there by appointment, but you do not need to make the drive. We keep your books in the [cloud](/xero-accountant-johannesburg) on Xero, Sage or Pastel, run payroll on SimplePay and file everything on eFiling.
 
-The Financial Manager is a registered tax practitioner with SARS, and Henk Botha has more than 18 years of experience. Start with a free first conversation. The quote that follows is based on the size of your business and its transaction volume.
+The Financial Manager is a registered tax practitioner with SARS and brings more than 18 years of experience. Start with a free first conversation. The quote that follows is based on the size of your business and its transaction volume.

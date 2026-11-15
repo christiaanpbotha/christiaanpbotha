@@ -3,7 +3,7 @@ title: "Accountant in Randhart, Alberton | The Financial Manager"
 description: "Accountant in Randhart, Alberton, at 44 Nelson Mandela Avenue. Tax returns, bookkeeping, payroll and company registration. Free first consultation."
 keyword: "accountant Randhart"
 h1: "Your accountant in Randhart, on Nelson Mandela Avenue"
-intro: "The Financial Manager's office is at 44 Nelson Mandela Avenue, Randhart. If you live or work in the suburb, a registered tax practitioner with more than 18 years of experience is just down the road."
+intro: "The Financial Manager's office is at 44 Nelson Mandela Avenue, Randhart. If you live or work in the suburb, a registered tax practitioner backed by more than 18 years of experience is just down the road."
 eyebrow: "Randhart · where our office is"
 updated: 2026-11-15
 services: [tax-returns, bookkeeping, tax-consulting, company-registration, payroll]
@@ -12,7 +12,7 @@ faqs:
   - q: "Is Nelson Mandela Avenue the same road as Michelle Avenue?"
     a: "Yes. Michelle Avenue in Randhart was renamed Nelson Mandela Avenue. Some maps, GPS units and older business listings still show the old name, but it is the same road and our street number, 44, has not changed."
   - q: "Do I need an appointment?"
-    a: "Yes, please. Meetings are by appointment so that Henk can give you his full attention. Call, WhatsApp or use the form on this page to arrange a time."
+    a: "Yes, please. Meetings are by appointment, so that the time is set aside for you. Call, WhatsApp or use the form on this page to arrange one."
   - q: "What should I bring to the first meeting?"
     a: "For personal tax: your ID, your latest IRP5 and any letters from SARS. For a business: your company registration documents, your latest financial statements or management accounts, and access to your accounting software if you use any. If you do not have everything, come anyway."
   - q: "What does the first meeting cost?"
@@ -62,4 +62,4 @@ So you can work with us entirely in person, entirely online, or any mix that sui
 
 ## About the practice
 
-The Financial Manager is led by Henk Botha, who has more than 18 years of experience in accounting and tax. The practice is a registered tax practitioner with SARS. You deal with Henk directly, from the first conversation to the final return. Read more [about Henk and the practice](/about).
+The Financial Manager is led by its director, Henk Botha. The practice is a registered tax practitioner with SARS and brings more than 18 years of experience in accounting and tax. Read more [about Henk and the practice](/about).

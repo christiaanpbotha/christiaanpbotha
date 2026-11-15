@@ -65,4 +65,4 @@ We also file personal tax returns for people living in Lambton, Parkhill Gardens
 
 Germiston lies just north of Alberton, and the N3 and N12 connect the two. Our office is in Randhart, on Alberton's southern side. Most of our Germiston clients meet us once at the start. After that, payroll, books and tax run online, with a call or a meeting whenever something needs to be discussed.
 
-You deal with Henk Botha, a registered tax practitioner with more than 18 years of experience. The first meeting is free, and the quote that follows is based on the size of your business and its transaction volume.
+The Financial Manager is a registered tax practitioner with SARS and brings more than 18 years of experience. The first meeting is free, and the quote that follows is based on the size of your business and its transaction volume.

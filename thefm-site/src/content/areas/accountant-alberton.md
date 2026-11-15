@@ -3,7 +3,7 @@ title: "Accountants in Alberton | Tax, Books & Payroll"
 description: "Accountants in Alberton for individuals and small businesses: tax returns, bookkeeping, payroll and financial statements. Office in Randhart."
 keyword: "accountants in Alberton"
 h1: "Accountants in Alberton for families and local businesses"
-intro: "From New Redruth to Alrode, The Financial Manager looks after tax, bookkeeping, payroll and financial statements for Alberton's people and businesses. Our office is in Randhart, and Henk Botha deals with you personally."
+intro: "From New Redruth to Alrode, The Financial Manager looks after tax, bookkeeping, payroll and financial statements for Alberton's people and businesses. Our office is in Randhart, and the practice is led by its director, Henk Botha."
 eyebrow: "Alberton · our home town"
 updated: 2026-11-15
 services: [tax-returns, bookkeeping, payroll, annual-financial-statements, company-registration, tax-consulting]
@@ -50,9 +50,9 @@ The Financial Manager has its office in Randhart and works with clients across t
 
 ## Why choose an accountant close to home
 
-You can hire an accountant anywhere, and many of our own clients are far from Alberton. But there are times when it helps to sit across a desk from the person who looks after your affairs: when you start a business, when the bank asks hard questions, when SARS writes to you. Our office is a few minutes from most of Alberton, and you deal with the same person every time.
+You can hire an accountant anywhere, and many of our own clients are far from Alberton. But there are times when it helps to sit across a desk from the person who looks after your affairs: when you start a business, when the bank asks hard questions, when SARS writes to you. Our office is a few minutes from most of Alberton.
 
-Henk Botha has more than 18 years of experience, and The Financial Manager is a registered tax practitioner with SARS.
+The Financial Manager is led by its director, Henk Botha. It is a registered tax practitioner with SARS and brings more than 18 years of experience.
 
 ## How it works
 

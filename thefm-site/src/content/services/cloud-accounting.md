@@ -75,7 +75,7 @@ You photograph a slip and send it. We process it. You check your dashboard. That
 
 Our office is in Randhart, Alberton, about 15 kilometres south-east of the Johannesburg city centre. Clients from the south of Johannesburg sometimes come through for the first meeting. Clients elsewhere in the city usually prefer a video call, and after that the work happens in the books themselves.
 
-What matters is not where your accountant sits. It is whether the person is a registered tax practitioner, has the experience to spot a problem early and replies when you ask a question. Henk Botha has more than 18 years of experience and deals with clients directly.
+What matters is not where your accountant sits. It is whether the practice is a registered tax practitioner, has the experience to spot a problem early and replies when you ask a question. The Financial Manager is registered with SARS and brings more than 18 years of experience.
 
 ## Is the cloud right for every business?
 

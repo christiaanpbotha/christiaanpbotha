@@ -60,9 +60,9 @@ Rental income is taxable, and the expenses of earning it are deductible if you c
 
 Returns with several income streams are selected for verification more often than simple ones. When SARS asks for supporting documents or issues an assessment you do not agree with, a registered tax practitioner can [act for you](/services/tax-consulting), from the first reply to a formal objection if one is needed.
 
-## Discreet and personal
+## Experience you can check
 
-You deal with one person. Henk Botha has more than 18 years of experience and handles your affairs himself. Your financial information is not passed around an open-plan office.
+The Financial Manager is led by its director, Henk Botha. It is a registered tax practitioner with SARS and brings more than 18 years of experience. You are welcome to confirm the registration on the SARS website before you share a single document.
 
 ## Getting started
 

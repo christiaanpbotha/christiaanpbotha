@@ -21,14 +21,19 @@ const towns: { slug: string; label: string; x: number; y: number; side: Side }[]
   { slug: 'accountant-germiston', label: 'Germiston', x: 294, y: 212, side: 't' },
   { slug: 'accountant-boksburg', label: 'Boksburg', x: 485, y: 204, side: 'b' },
   { slug: 'accountant-alberton', label: 'Alberton', x: 204, y: 318, side: 'r' },
-  { slug: 'accountant-meyersdal', label: 'Meyersdal', x: 118, y: 358, side: 'l' },
+  { slug: 'accountant-meyersdal', label: 'Meyersdal', x: 118, y: 358, side: 't' },
   { slug: 'accountant-randhart', label: 'Randhart', x: 182, y: 372, side: 'r' },
   { slug: 'accountant-brackenhurst', label: 'Brackenhurst', x: 160, y: 428, side: 'r' },
 ];
-const landmarks: { label: string; x: number; y: number; side: Side }[] = [
+const landmarks: { label: string; extra?: string; x: number; y: number; side: Side }[] = [
   { label: 'Johannesburg', x: 52, y: 186, side: 'r' },
-  { label: 'OR Tambo Airport', x: 452, y: 48, side: 'r' },
-  { label: 'Benoni', x: 598, y: 150, side: 'l' },
+  { label: 'OR Tambo', extra: ' Airport', x: 452, y: 48, side: 'r' },
+  { label: 'Benoni', x: 596, y: 128, side: 'l' },
+];
+// Route shields are HTML too, so they stay legible when the map is phone-sized.
+const shields = [
+  { t: 'N12', x: 62, y: 302 }, { t: 'N12', x: 520, y: 162 }, { t: 'N3', x: 240, y: 70 }, { t: 'N3', x: 281, y: 412 },
+  { t: 'N17', x: 400, y: 247 }, { t: 'R59', x: 150, y: 448 }, { t: 'R21', x: 430, y: 100 },
 ];
 const eastRand = highlight === 'accountant-east-rand';
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(2)}%`;
@@ -57,18 +62,6 @@ const known = new Set(areas.map((a) => a.slug));
           <path d="M432 166 L428 0" />
         </g>
       </g>
-      {/* Route shields */}
-      <g font-family="inherit" font-size="11" font-weight="700" text-anchor="middle" fill="#13325a">
-        {[
-          { t: 'N12', x: 60, y: 302 }, { t: 'N12', x: 560, y: 160 }, { t: 'N3', x: 240, y: 70 }, { t: 'N3', x: 278, y: 404 },
-          { t: 'N17', x: 400, y: 248 }, { t: 'R59', x: 149, y: 452 }, { t: 'R21', x: 430, y: 96 },
-        ].map((s) => (
-          <g>
-            <rect x={s.x - 16} y={s.y - 9} width="32" height="18" rx="9" fill="#ffffff" stroke="#c9d6e6" />
-            <text x={s.x} y={s.y + 4}>{s.t}</text>
-          </g>
-        ))}
-      </g>
       {/* Landmarks */}
       {landmarks.map((l) => <circle cx={l.x} cy={l.y} r="4" fill="#9fb2c9" />)}
       {/* Towns */}
@@ -83,8 +76,9 @@ const known = new Set(areas.map((a) => a.slug));
       <path d="m177.2 352.2 3.3 3.3 6.3 -6.3" fill="none" stroke="#2bbf82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
 
+    {shields.map((sh) => <span class="shield" style={`left:${pct(sh.x, W)};top:${pct(sh.y, H)}`} aria-hidden="true">{sh.t}</span>)}
     {landmarks.map((l) => (
-      <span class={`label landmark side-${l.side}`} style={`left:${pct(l.x, W)};top:${pct(l.y, H)}`}>{l.label}</span>
+      <span class={`label landmark side-${l.side}`} style={`left:${pct(l.x, W)};top:${pct(l.y, H)}`}>{l.label}{l.extra && <span class="wide">{l.extra}</span>}</span>
     ))}
     {towns.map((t) => {
       const cls = `label town side-${t.side}${t.slug === highlight ? ' is-current' : ''}${t.slug === 'accountant-randhart' ? ' is-office' : ''}`;
@@ -116,6 +110,8 @@ const known = new Set(areas.map((a) => a.slug));
   .is-office small { font-weight: 600; font-size: 0.92em; }
   span.is-office:not(.is-current) { background: var(--navy-900); color: #fff; }
   .landmark { color: #53657a; font-weight: 600; font-size: clamp(0.68rem, 0.56rem + 0.5vw, 0.82rem); padding: 0; }
+  .shield { position: absolute; transform: translate(-50%, -50%); padding: 0.08rem 0.38rem; border-radius: 999px; background: var(--white); border: 1px solid var(--navy-200); color: var(--navy-800); font-size: clamp(0.56rem, 0.46rem + 0.4vw, 0.68rem); font-weight: 700; line-height: 1.3; }
+  @media (max-width: 34rem) { .wide { display: none; } }
   .region { transform: translate(-50%, -50%); color: var(--green-800); letter-spacing: 0.08em; text-transform: uppercase; font-size: clamp(0.62rem, 0.5rem + 0.5vw, 0.8rem); }
   figcaption { margin-top: 0.6rem; font-size: 0.86rem; color: var(--muted); }
 </style>

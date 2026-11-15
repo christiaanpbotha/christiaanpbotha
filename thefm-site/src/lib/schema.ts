@@ -88,7 +88,7 @@ export function personSchema(opts: { full?: boolean; image?: string } = {}) {
   return {
     ...base,
     ...(opts.image ? { image: opts.image } : {}),
-    description: `${site.director.name} is the director of ${site.name}, a registered tax practitioner with SARS with more than ${site.experienceYears} years of experience in accounting and tax.`,
+    description: `${site.director.name} is the director of ${site.name}, an accounting and tax practice in ${site.address.suburb}, ${site.address.city} that is a registered tax practitioner with SARS.`,
     knowsAbout: ['South African income tax', 'SARS compliance', 'Payroll', 'Annual financial statements', 'Cloud accounting'],
     workLocation: { '@type': 'Place', address: postalAddress() },
     hasCredential: [

@@ -25,7 +25,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <div class="form-card" id={id}>
   <Heading class="form-title">{heading}</Heading>
-  <p class="form-sub">Tell us what you need help with. Henk replies personally, and the first meeting costs nothing.</p>
+  <p class="form-sub">Tell us what you need help with. Your enquiry goes straight to {site.director.name}, and the first meeting costs nothing.</p>
   <form class="enquiry-form" action="/api/contact" method="post" novalidate>
     <div class="row">
       <div class="field">
@@ -102,7 +102,7 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         if (!res.ok || !data.ok) throw new Error(data.error || 'send-failed');
         form.reset();
         if (started) started.value = String(Date.now());
-        say('Thank you. Your message is on its way and Henk will be in touch shortly.', 'ok');
+        say('Thank you. Your message is on its way and we will be in touch shortly.', 'ok');
         (window as any).gtag?.('event', 'generate_lead', { form_location: location.pathname });
       } catch {
         say('Sorry, that did not send. Please call or WhatsApp us on +27 71 133 9659.', 'error');

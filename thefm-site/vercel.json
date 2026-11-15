@@ -1,0 +1,342 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap-index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/welcome",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/:path*",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/who-we-are",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-team",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/team",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us/:path*",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-in-touch",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/get-a-quote",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/quote",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-services",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/tax",
+      "destination": "/services/tax-returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/taxation",
+      "destination": "/services/tax-returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/tax-consulting-and-returns",
+      "destination": "/services/tax-returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/accounting",
+      "destination": "/services/annual-financial-statements",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/financial-statements",
+      "destination": "/services/annual-financial-statements",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/payroll-services",
+      "destination": "/services/payroll",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/company-registrations",
+      "destination": "/services/company-registration",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/cloud-accounting",
+      "destination": "/xero-accountant-johannesburg",
+      "statusCode": 301
+    },
+    {
+      "source": "/cloud-accounting",
+      "destination": "/xero-accountant-johannesburg",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax",
+      "destination": "/services/tax-returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/taxation",
+      "destination": "/services/tax-returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-services",
+      "destination": "/services/tax-returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-returns",
+      "destination": "/services/tax-returns",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-consulting",
+      "destination": "/services/tax-consulting",
+      "statusCode": 301
+    },
+    {
+      "source": "/accounting",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/accounting-services",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-statements",
+      "destination": "/services/annual-financial-statements",
+      "statusCode": 301
+    },
+    {
+      "source": "/annual-financial-statements",
+      "destination": "/services/annual-financial-statements",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookkeeping",
+      "destination": "/services/bookkeeping",
+      "statusCode": 301
+    },
+    {
+      "source": "/bookkeeping-services",
+      "destination": "/services/bookkeeping",
+      "statusCode": 301
+    },
+    {
+      "source": "/payroll",
+      "destination": "/services/payroll",
+      "statusCode": 301
+    },
+    {
+      "source": "/payroll-services",
+      "destination": "/services/payroll",
+      "statusCode": 301
+    },
+    {
+      "source": "/company-registration",
+      "destination": "/services/company-registration",
+      "statusCode": 301
+    },
+    {
+      "source": "/company-registrations",
+      "destination": "/services/company-registration",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-management",
+      "destination": "/services/financial-management",
+      "statusCode": 301
+    },
+    {
+      "source": "/areas",
+      "destination": "/accountant-east-rand",
+      "statusCode": 301
+    },
+    {
+      "source": "/news",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/articles/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/post/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/single-post/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/2019/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/2018/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/2020/:path*",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), payment=()"
+        }
+      ]
+    }
+  ]
+}

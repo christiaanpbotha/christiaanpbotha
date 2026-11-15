@@ -35,7 +35,7 @@ verify:
 
 Filing a return is routine. Tax consulting starts where the routine ends: SARS questions something, you disagree with SARS, or you are about to make a decision that changes how much tax you pay. Those are the moments when experience counts, and when a mistake costs more than a fee.
 
-The Financial Manager is a registered tax practitioner with SARS, with more than 18 years of experience in South African tax. Henk Botha deals with your matter personally.
+The Financial Manager is a registered tax practitioner with SARS and brings more than 18 years of experience in South African tax to your matter. The practice is led by its director, Henk Botha.
 
 ## SARS matters we handle
 

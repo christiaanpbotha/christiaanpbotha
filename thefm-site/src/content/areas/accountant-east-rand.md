@@ -63,4 +63,4 @@ Not everyone on the East Rand runs a business. We file tax returns for salaried 
 
 ## How to start
 
-Contact us, meet Henk for a free first conversation, and receive a quote based on the size of your business and its transaction volume. There is no obligation, and you will know the cost before any work begins.
+Contact us, meet us for a free first conversation, and receive a quote based on the size of your business and its transaction volume. There is no obligation, and you will know the cost before any work begins.

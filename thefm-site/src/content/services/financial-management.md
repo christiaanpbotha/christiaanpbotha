@@ -76,4 +76,4 @@ Owner-managed businesses across Gauteng: contractors, manufacturers, retailers, 
 3. **Quote.** A fixed monthly fee based on the size of your business and its transaction volume.
 4. **First month.** We review the books, agree a budget and deliver the first set of management accounts.
 
-You deal with Henk Botha, who has more than 18 years of experience helping business owners understand their numbers.
+The Financial Manager is led by Henk Botha and brings more than 18 years of experience to helping business owners understand their numbers.
